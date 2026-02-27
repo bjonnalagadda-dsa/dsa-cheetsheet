@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA For Beginners – Python</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0b0d14;
+  --surf:    #12151f;
+  --card:    #181c28;
+  --border:  #242840;
+  --accent:  #6c63ff;
+  --green:   #22d3a5;
+  --yellow:  #fbbf24;
+  --pink:    #f472b6;
+  --red:     #f87171;
+  --blue:    #60a5fa;
+  --text:    #dde2f0;
+  --muted:   #7880a0;
+  --code-bg: #0d1017;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Nunito',sans-serif;
+  font-size:15px;
+  line-height:1.7;
+}
+
+/* ── HEADER ── */
+header{
+  background:linear-gradient(160deg,#0f1228 0%,#0b0d14 50%,#130d1e 100%);
+  border-bottom:2px solid var(--border);
+  padding:3rem 2rem 2.5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+header::before{
+  content:'';
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(108,99,255,.18),transparent);
+  pointer-events:none;
+}
+header h1{
+  font-size:clamp(1.8rem,5vw,3rem);
+  font-weight:900;
+  letter-spacing:-1px;
+  background:linear-gradient(90deg,var(--accent),var(--green),var(--pink));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:.5rem;
+  position:relative;
+}
+header .subtitle{color:var(--muted);font-size:.95rem;}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin-top:1.2rem;position:relative;}
+.chip{
+  font-size:.73rem;font-weight:700;
+  padding:.25rem .75rem;border-radius:20px;
+  background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.3);
+  color:var(--blue);
+}
+
+/* ── NAV ── */
+nav{
+  display:flex;flex-wrap:wrap;gap:.35rem;
+  padding:.75rem 1.5rem;
+  background:var(--surf);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+}
+nav a{
+  color:var(--muted);font-size:.75rem;font-weight:700;
+  text-decoration:none;padding:.28rem .7rem;
+  border-radius:8px;border:1px solid transparent;
+  transition:all .18s;letter-spacing:.02em;
+}
+nav a:hover{color:var(--accent);border-color:var(--accent);background:rgba(108,99,255,.08);}
+
+/* ── LAYOUT ── */
+main{width:100%;padding:2.5rem 2.5rem;}
+section{margin-bottom:5rem;scroll-margin-top:65px;}
+section>h2{
+  font-size:1.55rem;font-weight:900;
+  color:var(--green);
+  display:flex;align-items:center;gap:.6rem;
+  margin-bottom:2rem;
+  padding-bottom:.6rem;
+  border-bottom:2px solid var(--border);
+}
+
+/* ── EXPLAINER CARD ── */
+.explain{
+  background:linear-gradient(135deg,#13192a 0%,#0f1420 100%);
+  border:1px solid rgba(108,99,255,.3);
+  border-left:4px solid var(--accent);
+  border-radius:0 14px 14px 0;
+  padding:1.5rem 1.8rem;
+  margin-bottom:1.8rem;
+  width:100%;
+}
+.explain h3{
+  font-size:.72rem;font-weight:900;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:.9rem;
+}
+.explain p{color:#b8c0d8;font-size:.92rem;margin-bottom:.6rem;}
+.explain p:last-child{margin-bottom:0;}
+.explain strong{color:var(--yellow);}
+
+/* ── ANALOGY BOX ── */
+.analogy{
+  background:rgba(251,191,36,.06);
+  border:1px solid rgba(251,191,36,.25);
+  border-radius:10px;
+  padding:.9rem 1.1rem;
+  margin-top:.9rem;
+  font-size:.88rem;color:#f9e0a0;
+}
+.analogy::before{content:'💡 Real-world analogy: ';font-weight:800;}
+
+/* ── CSS DIAGRAM ── */
+.diagram-wrap{
+  background:var(--surf);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:1.5rem 2rem;
+  margin-bottom:1.8rem;
+  overflow-x:auto;
+  width:100%;
+}
+.diagram-title{
+  font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1.2rem;text-align:center;
+}
+
+/* Array diagram */
+.arr-row{display:flex;gap:0;justify-content:center;flex-wrap:wrap;gap:.3rem;}
+.arr-cell{
+  display:flex;flex-direction:column;align-items:center;
+  min-width:54px;
+}
+.arr-box{
+  width:54px;height:48px;
+  background:linear-gradient(145deg,#1e2440,#171b30);
+  border:2px solid var(--accent);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:1rem;font-weight:700;
+  color:var(--green);
+}
+.arr-idx{font-size:.68rem;color:var(--muted);margin-top:.3rem;font-family:'JetBrains Mono',monospace;}
+.arr-label{font-size:.7rem;color:var(--yellow);margin-top:.2rem;font-weight:700;}
+
+/* Linked list diagram */
+.ll-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;}
+.ll-node{
+  display:flex;align-items:stretch;
+  background:linear-gradient(145deg,#1e2440,#171b30);
+  border:2px solid var(--blue);
+  border-radius:10px;
+  overflow:hidden;
+  min-width:90px;
+}
+.ll-data{
+  padding:.5rem .75rem;
+  font-family:'JetBrains Mono',monospace;
+  font-weight:700;color:var(--green);
+  font-size:.85rem;
+  border-right:2px solid var(--border);
+  display:flex;align-items:center;
+}
+.ll-ptr{
+  padding:.5rem .55rem;
+  font-size:.68rem;color:var(--muted);
+  display:flex;align-items:center;justify-content:center;
+}
+.ll-arrow{
+  width:32px;height:2px;background:var(--blue);
+  position:relative;margin:0 2px;align-self:center;
+}
+.ll-arrow::after{
+  content:'▶';position:absolute;right:-8px;top:50%;
+  transform:translateY(-50%);color:var(--blue);font-size:.7rem;
+}
+.ll-null{
+  padding:.4rem .7rem;
+  border:2px dashed var(--border);border-radius:8px;
+  font-family:'JetBrains Mono',monospace;font-size:.75rem;
+  color:var(--muted);align-self:center;
+}
+
+/* Stack diagram */
+.stack-col{
+  display:flex;flex-direction:column;align-items:center;
+  width:140px;margin:0 auto;
+}
+.stack-item{
+  width:100%;padding:.5rem;text-align:center;
+  font-family:'JetBrains Mono',monospace;font-weight:700;
+  font-size:.9rem;color:var(--text);
+  border:2px solid var(--accent);
+  margin-bottom:3px;
+  border-radius:6px;
+  background:linear-gradient(90deg,rgba(108,99,255,.18),rgba(108,99,255,.05));
+}
+.stack-top{
+  border-color:var(--green);color:var(--green);
+  background:linear-gradient(90deg,rgba(34,211,165,.2),rgba(34,211,165,.05));
+}
+.stack-base{
+  border-top:3px solid var(--yellow);
+  margin-top:6px;width:120%;
+  padding-top:.3rem;text-align:center;
+  font-size:.65rem;color:var(--yellow);font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.stack-arrow-label{
+  font-size:.7rem;color:var(--green);font-weight:700;
+  margin-bottom:.3rem;
+  display:flex;align-items:center;gap:.3rem;
+}
+
+/* Tree diagram */
+.tree-wrap{display:flex;flex-direction:column;align-items:center;gap:0;}
+.tree-level{display:flex;justify-content:center;gap:1.2rem;margin-bottom:.2rem;}
+.tree-node-wrap{display:flex;flex-direction:column;align-items:center;}
+.tree-node{
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.95rem;
+  border:2px solid var(--accent);
+  background:linear-gradient(145deg,#1e2440,#141828);
+  color:var(--green);
+}
+.tree-node.root-node{border-color:var(--pink);color:var(--pink);}
+.tree-node.leaf-node{border-color:var(--blue);color:var(--blue);}
+.tree-lines{display:flex;justify-content:center;gap:3rem;margin-bottom:.2rem;}
+.tree-line{width:1px;height:24px;background:var(--border);}
+.tree-branches{display:flex;justify-content:center;}
+.tree-branch-line{
+  width:50px;height:20px;
+  border-bottom:2px solid var(--border);
+}
+.tree-branch-line.left{border-right:none;border-left:2px solid var(--border);border-radius:0 0 0 8px;}
+.tree-branch-line.right{border-left:none;border-right:2px solid var(--border);border-radius:0 0 8px 0;}
+
+/* Hash diagram */
+.hash-wrap{display:flex;gap:1.5rem;align-items:flex-start;justify-content:center;flex-wrap:wrap;}
+.hash-keys{display:flex;flex-direction:column;gap:.5rem;}
+.hash-key{
+  padding:.35rem .9rem;border-radius:8px;
+  background:rgba(96,165,250,.1);border:1px solid var(--blue);
+  font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--blue);font-weight:700;
+}
+.hash-fn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:1rem;
+  background:rgba(108,99,255,.1);border:2px dashed var(--accent);border-radius:12px;
+  font-size:.75rem;color:var(--accent);font-weight:800;text-align:center;
+}
+.hash-buckets{display:flex;flex-direction:column;gap:.3rem;}
+.hash-bucket{
+  display:flex;align-items:center;gap:.5rem;
+}
+.hash-bucket-idx{
+  width:26px;text-align:right;
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted);
+}
+.hash-bucket-cell{
+  min-width:90px;padding:.3rem .6rem;
+  border:1px solid var(--border);border-radius:6px;
+  background:var(--card);
+  font-family:'JetBrains Mono',monospace;font-size:.77rem;color:var(--green);
+}
+.hash-bucket-cell.filled{border-color:var(--green);}
+
+/* ── CODE SECTION ── */
+.code-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.5rem;
+  margin-bottom:1.5rem;
+  width:100%;
+}
+@media(max-width:880px){.code-section{grid-template-columns:1fr;}}
+
+.code-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+}
+.code-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.65rem 1rem;
+  background:#1c2032;
+  border-bottom:1px solid var(--border);
+}
+.code-header h4{font-size:.85rem;font-weight:800;color:var(--text);}
+.badge{
+  font-size:.65rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+  padding:.18rem .55rem;border-radius:6px;
+}
+.badge-class{background:rgba(167,139,250,.15);color:#a78bfa;border:1px solid rgba(167,139,250,.3);}
+.badge-normal{background:rgba(34,211,165,.12);color:var(--green);border:1px solid rgba(34,211,165,.3);}
+
+/* ── LINE ANNOTATED CODE ── */
+.annotated-code{font-size:0;} /* kill whitespace */
+.code-line{
+  display:flex;
+  align-items:stretch;
+  font-size:.78rem;
+  border-bottom:1px solid rgba(255,255,255,.02);
+}
+.code-line:hover{background:rgba(255,255,255,.03);}
+.ln{
+  min-width:32px;text-align:right;
+  padding:.12rem .6rem;
+  font-family:'JetBrains Mono',monospace;
+  color:#3a4060;font-size:.68rem;
+  border-right:1px solid #1e2235;
+  user-select:none;
+  display:flex;align-items:center;justify-content:flex-end;
+}
+.lc{
+  flex:1;
+  padding:.12rem .75rem;
+  font-family:'JetBrains Mono',monospace;
+  white-space:pre;
+  color:#c8d0e8;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  min-width:0;
+}
+.la{
+  width:28%;min-width:180px;max-width:none;
+  padding:.12rem .75rem;
+  font-size:.68rem;
+  color:#4a6088;
+  border-left:1px solid #1e2235;
+  display:flex;align-items:center;
+  font-style:italic;
+  line-height:1.3;
+  flex-shrink:0;
+}
+.la.hi{color:#7cb8a8;background:rgba(34,211,165,.04);}
+.la.warn{color:#a08050;background:rgba(251,191,36,.04);}
+
+/* Syntax highlighting */
+.kw{color:#c792ea;}
+.fn{color:#82aaff;}
+.cm{color:#3a4a60;}
+.str{color:#c3e88d;}
+.num{color:#f78c6c;}
+.cls{color:#ffcb6b;}
+.op{color:#89ddff;}
+.blt{color:#f78c6c;}
+
+/* ── HOW IT WORKS STEPS ── */
+.how-steps{
+  background:var(--surf);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:1.3rem 1.5rem;
+  margin-bottom:1.5rem;
+  width:100%;
+}
+.how-steps h4{
+  font-size:.72rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--yellow);margin-bottom:1rem;
+}
+.step{
+  display:flex;gap:.9rem;margin-bottom:.8rem;
+  align-items:flex-start;
+}
+.step:last-child{margin-bottom:0;}
+.step-num{
+  min-width:26px;height:26px;border-radius:50%;
+  background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:900;flex-shrink:0;
+}
+.step-text{font-size:.87rem;color:#b8c0d8;}
+.step-text strong{color:var(--text);}
+.step-text code{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.78rem;
+  background:rgba(255,255,255,.06);
+  padding:.05rem .35rem;border-radius:4px;
+  color:var(--green);
+}
+
+/* ── COMPLEXITY ROW ── */
+.cx-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0;}
+.cx{
+  font-size:.72rem;font-weight:800;
+  font-family:'JetBrains Mono',monospace;
+  padding:.22rem .65rem;border-radius:6px;
+}
+.cx-g{background:rgba(34,211,165,.12);color:var(--green);border:1px solid rgba(34,211,165,.25);}
+.cx-y{background:rgba(251,191,36,.1);color:var(--yellow);border:1px solid rgba(251,191,36,.2);}
+.cx-r{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.2);}
+
+/* ── TIP BOX ── */
+.tip{
+  background:rgba(34,211,165,.06);
+  border-left:3px solid var(--green);
+  border-radius:0 10px 10px 0;
+  padding:.75rem 1rem;
+  font-size:.85rem;color:#a0d8c8;
+  margin-top:.75rem;
+  width:100%;
+  display:block;
+}
+.tip::before{content:'✅ Key Point: ';font-weight:800;color:var(--green);}
+
+/* ── BIG-O TABLE ── */
+.bigo-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+.bigo-table th{
+  background:#141828;color:var(--accent);
+  padding:.6rem .9rem;text-align:left;
+  border-bottom:2px solid var(--border);
+  font-weight:800;letter-spacing:.04em;
+}
+.bigo-table td{padding:.45rem .9rem;border-bottom:1px solid #181c28;color:var(--muted);}
+.bigo-table tr:hover td{background:rgba(255,255,255,.02);}
+.g{color:var(--green);font-weight:700;}
+.y{color:var(--yellow);font-weight:700;}
+.r{color:var(--red);font-weight:700;}
+
+@media(max-width:600px){
+  main{padding:1rem;}
+  nav{padding:.5rem 1rem;}
+  .la{display:none;}
+  .code-line{font-size:.72rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🧠 DSA for Beginners</h1>
+  <p class="subtitle">Python · Visual Diagrams · Line-by-Line Explanations · Class & Normal Code</p>
+  <div class="chips">
+    <span class="chip">📦 Arrays</span><span class="chip">🔗 Linked List</span>
+    <span class="chip">📚 Stack</span><span class="chip">🚶 Queue</span>
+    <span class="chip">#️⃣ Hash Table</span><span class="chip">🌳 Tree</span>
+    <span class="chip">⛰️ Heap</span><span class="chip">🕸️ Graph</span>
+    <span class="chip">📊 Sorting</span><span class="chip">🔍 Binary Search</span>
+    <span class="chip">💡 DP</span><span class="chip">⏱️ Big-O</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#arrays">Arrays</a>
+  <a href="#linkedlist">Linked List</a>
+  <a href="#stack">Stack</a>
+  <a href="#queue">Queue</a>
+  <a href="#hashtable">Hash Table</a>
+  <a href="#tree">Binary Tree</a>
+  <a href="#heap">Heap</a>
+  <a href="#graph">Graph</a>
+  <a href="#sorting">Sorting</a>
+  <a href="#bsearch">Binary Search</a>
+  <a href="#dp">Dynamic Programming</a>
+  <a href="#bigo">Big-O Table</a>
+</nav>
+
+<main>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  1. ARRAYS                                  -->
+<!-- ════════════════════════════════════════════ -->
+<section id="arrays">
+  <h2>📦 1. Arrays (Lists)</h2>
+
+  <div class="explain">
+    <h3>What is an Array?</h3>
+    <p>Imagine a row of <strong>numbered boxes</strong> sitting next to each other on a shelf. Each box holds one value. The number on the box is called the <strong>index</strong>, and it always starts from <strong>0</strong>, not 1.</p>
+    <p>In Python, arrays are called <strong>lists</strong>. They are the most basic and most commonly used data structure. You use them to store a collection of items in order.</p>
+    <div class="analogy">Think of it like seats in a cinema row. Seat 0 is first, seat 1 is second, etc. You can jump to any seat directly — you don't have to walk past all the others.</div>
+    <div class="cx-row">
+      <span class="cx cx-g">Access: O(1)</span>
+      <span class="cx cx-y">Search: O(n)</span>
+      <span class="cx cx-y">Insert end: O(1)</span>
+      <span class="cx cx-r">Insert middle: O(n)</span>
+    </div>
+  </div>
+
+  <!-- CSS Diagram -->
+  <div class="diagram-wrap">
+    <div class="diagram-title">📊 How an Array Looks in Memory</div>
+    <div class="arr-row">
+      <div class="arr-cell"><div class="arr-box">10</div><div class="arr-idx">index 0</div><div class="arr-label">← start here</div></div>
+      <div class="arr-cell"><div class="arr-box">25</div><div class="arr-idx">index 1</div></div>
+      <div class="arr-cell"><div class="arr-box">47</div><div class="arr-idx">index 2</div></div>
+      <div class="arr-cell"><div class="arr-box">13</div><div class="arr-idx">index 3</div></div>
+      <div class="arr-cell"><div class="arr-box">99</div><div class="arr-idx">index 4</div><div class="arr-label">← last item</div></div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.78rem;margin-top:1rem;">arr[0] = 10 &nbsp;|&nbsp; arr[2] = 47 &nbsp;|&nbsp; arr[-1] = 99 (last item)</p>
+  </div>
+
+  <div class="how-steps">
+    <h4>🔍 How it works step by step</h4>
+    <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Create</strong> — <code>arr = [10, 25, 47, 13, 99]</code> makes a list with 5 items.</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Access</strong> — <code>arr[2]</code> goes straight to box #2 and gets <code>47</code>. This is instant (O(1)) because Python just calculates the memory address.</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Append</strong> — <code>arr.append(5)</code> adds to the end. Very fast.</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Insert middle</strong> — <code>arr.insert(1, 99)</code> pushes everything from index 1 onwards one position right. Slow because it moves elements.</div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Negative index</strong> — <code>arr[-1]</code> means last item. <code>arr[-2]</code> means second-to-last. Python counts backwards!</div></div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-card">
+      <div class="code-header"><h4>Class Version</h4><span class="badge badge-class">Class</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">class</span> <span class="cls">MyArray</span>:</span><span class="la hi">Define a new data type called MyArray</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">  <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>):</span><span class="la">This runs when you do MyArray()</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">    <span class="kw">self</span>.data = []</span><span class="la hi">Create an empty list inside the object</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">  <span class="kw">def</span> <span class="fn">add</span>(<span class="kw">self</span>, val):</span><span class="la">Method to add a value</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">    <span class="kw">self</span>.data.append(val)</span><span class="la hi">append() adds to the end → O(1)</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">  <span class="kw">def</span> <span class="fn">get</span>(<span class="kw">self</span>, index):</span><span class="la">Method to read by position</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc">    <span class="kw">return</span> <span class="kw">self</span>.data[index]</span><span class="la hi">Square brackets = access by index → O(1)</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">  <span class="kw">def</span> <span class="fn">remove</span>(<span class="kw">self</span>, index):</span><span class="la">Delete an item by its position</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">    <span class="kw">self</span>.data.pop(index)</span><span class="la hi">pop(i) removes item at index i → O(n)</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">  <span class="kw">def</span> <span class="fn">find</span>(<span class="kw">self</span>, val):</span><span class="la">Search: is this value in our array?</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc">    <span class="kw">for</span> i, v <span class="kw">in</span> <span class="fn">enumerate</span>(<span class="kw">self</span>.data):</span><span class="la hi">enumerate gives (index, value) pairs</span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">      <span class="kw">if</span> v == val:</span><span class="la">Check if this item matches</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">        <span class="kw">return</span> i</span><span class="la hi">Return the index where found</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">    <span class="kw">return</span> -<span class="num">1</span></span><span class="la">-1 means "not found" (convention)</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc">a = <span class="cls">MyArray</span>()</span><span class="la">Create a new MyArray object</span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc">a.add(<span class="num">10</span>); a.add(<span class="num">25</span>); a.add(<span class="num">47</span>)</span><span class="la hi">Add three numbers</span></div>
+        <div class="code-line"><span class="ln">22</span><span class="lc"><span class="fn">print</span>(a.get(<span class="num">1</span>))   <span class="cm"># → 25</span></span><span class="la hi">Get item at index 1</span></div>
+        <div class="code-line"><span class="ln">23</span><span class="lc"><span class="fn">print</span>(a.find(<span class="num">47</span>)) <span class="cm"># → 2</span></span><span class="la">47 is at index 2</span></div>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-header"><h4>Normal Python Code</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="cm"># Create a list</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">nums = [<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>]</span><span class="la hi">A list with 4 numbers</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc"><span class="cm"># Access</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc"><span class="fn">print</span>(nums[<span class="num">0</span>])  <span class="cm"># 10</span></span><span class="la hi">First item (index 0)</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc"><span class="fn">print</span>(nums[-<span class="num">1</span>]) <span class="cm"># 40</span></span><span class="la">-1 means last item</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc"><span class="cm"># Add / Remove</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc">nums.append(<span class="num">50</span>)</span><span class="la hi">Add to end: [10,20,30,40,50]</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">nums.pop()     <span class="cm"># removes 50</span></span><span class="la">Remove last item</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">nums.insert(<span class="num">1</span>, <span class="num">99</span>)</span><span class="la hi">Insert 99 at index 1 → slow!</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc"><span class="cm"># Slicing: get a portion</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">part = nums[<span class="num">1</span>:<span class="num">3</span>]</span><span class="la hi">Items at index 1 and 2 (not 3)</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc"><span class="cm"># Loop through</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc"><span class="kw">for</span> n <span class="kw">in</span> nums:</span><span class="la">Visit each item one by one</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">  <span class="fn">print</span>(n)</span><span class="la hi">Print each number</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc"><span class="cm"># Two Sum pattern</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc"><span class="kw">def</span> <span class="fn">two_sum</span>(arr, target):</span><span class="la">Find 2 numbers that add to target</span></div>
+        <div class="code-line"><span class="ln">22</span><span class="lc">  seen = {}</span><span class="la hi">Dict to remember numbers we've seen</span></div>
+        <div class="code-line"><span class="ln">23</span><span class="lc">  <span class="kw">for</span> i, n <span class="kw">in</span> <span class="fn">enumerate</span>(arr):</span><span class="la">i=index, n=value</span></div>
+        <div class="code-line"><span class="ln">24</span><span class="lc">    need = target - n</span><span class="la hi">What number do we need?</span></div>
+        <div class="code-line"><span class="ln">25</span><span class="lc">    <span class="kw">if</span> need <span class="kw">in</span> seen:</span><span class="la">Did we see that number before?</span></div>
+        <div class="code-line"><span class="ln">26</span><span class="lc">      <span class="kw">return</span> [seen[need], i]</span><span class="la hi">Yes! Return both indices</span></div>
+        <div class="code-line"><span class="ln">27</span><span class="lc">    seen[n] = i</span><span class="la">No, remember this number for later</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip">Arrays are perfect when you need to access items by position. Use them for ordered lists where you mostly read from the ends.</div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  2. LINKED LIST                             -->
+<!-- ════════════════════════════════════════════ -->
+<section id="linkedlist">
+  <h2>🔗 2. Linked List</h2>
+
+  <div class="explain">
+    <h3>What is a Linked List?</h3>
+    <p>A linked list is like a <strong>treasure hunt</strong>. Each clue (node) tells you two things: <strong>the data</strong>, and <strong>where to find the next clue</strong>. There are no numbered boxes — each node just points to the next one.</p>
+    <p>Unlike arrays, items are NOT next to each other in memory. To get to item 5, you must hop through items 1 → 2 → 3 → 4 → 5 one by one.</p>
+    <p>But adding to the <strong>beginning</strong> is instant! No shifting needed — just update the pointer.</p>
+    <div class="analogy">Think of a chain of paper clips. Each clip is linked to the next. To add at the start, clip a new one at the front. To remove from the middle, you must find it first by counting from the start.</div>
+    <div class="cx-row">
+      <span class="cx cx-g">Insert head: O(1)</span>
+      <span class="cx cx-r">Access by index: O(n)</span>
+      <span class="cx cx-r">Search: O(n)</span>
+    </div>
+  </div>
+
+  <!-- Linked list diagram -->
+  <div class="diagram-wrap">
+    <div class="diagram-title">📊 Singly Linked List: Each node holds data + a pointer to next</div>
+    <div class="ll-row">
+      <div style="display:flex;flex-direction:column;align-items:center;margin-right:4px;">
+        <div style="font-size:.65rem;color:var(--yellow);font-weight:800;margin-bottom:.3rem;">HEAD</div>
+        <div class="ll-node">
+          <div class="ll-data">10</div>
+          <div class="ll-ptr">next→</div>
+        </div>
+      </div>
+      <div class="ll-arrow"></div>
+      <div class="ll-node" style="margin:0 4px;">
+        <div class="ll-data">20</div>
+        <div class="ll-ptr">next→</div>
+      </div>
+      <div class="ll-arrow"></div>
+      <div class="ll-node" style="margin:0 4px;">
+        <div class="ll-data">30</div>
+        <div class="ll-ptr">next→</div>
+      </div>
+      <div class="ll-arrow"></div>
+      <div class="ll-node" style="margin:0 4px;">
+        <div class="ll-data">40</div>
+        <div class="ll-ptr">next→</div>
+      </div>
+      <div class="ll-arrow"></div>
+      <div class="ll-null">None</div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.77rem;margin-top:1rem;">Node = {data, pointer_to_next} &nbsp;|&nbsp; Last node points to None (nothing)</p>
+  </div>
+
+  <div class="how-steps">
+    <h4>🔍 How it works step by step</h4>
+    <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Node class</strong> — each node stores <code>val</code> (the data) and <code>next</code> (a pointer to the next node, starts as None).</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Head pointer</strong> — the linked list itself just keeps track of the <code>head</code> (the first node). That's all!</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Prepend (add to front)</strong> — make new node, set its next = old head, then set head = new node. Just 3 steps, always O(1).</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Traverse</strong> — start at head, keep doing <code>curr = curr.next</code> until you hit None. This is how you loop through all nodes.</div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Slow/Fast pointer trick</strong> — use two pointers: <code>slow</code> moves 1 step at a time, <code>fast</code> moves 2 steps. When fast reaches end, slow is at the middle!</div></div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-card">
+      <div class="code-header"><h4>Node + Linked List Class</h4><span class="badge badge-class">Class</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">class</span> <span class="cls">Node</span>:</span><span class="la hi">Blueprint for one "link" in the chain</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">  <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, val):</span><span class="la">Called when making a new Node</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">    <span class="kw">self</span>.val  = val</span><span class="la hi">Store the data (number, string, etc.)</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">    <span class="kw">self</span>.next = <span class="kw">None</span></span><span class="la hi">Points to next node. None = no next yet</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc"><span class="kw">class</span> <span class="cls">LinkedList</span>:</span><span class="la hi">The list that manages all nodes</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">  <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>):</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">    <span class="kw">self</span>.head = <span class="kw">None</span></span><span class="la hi">Start: list is empty, head points nowhere</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">  <span class="kw">def</span> <span class="fn">prepend</span>(<span class="kw">self</span>, val):</span><span class="la">Add to the FRONT of the list</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">    node = <span class="cls">Node</span>(val)</span><span class="la hi">Step 1: create the new node</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">    node.next = <span class="kw">self</span>.head</span><span class="la hi">Step 2: new node points to old head</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">    <span class="kw">self</span>.head = node</span><span class="la hi">Step 3: head is now the new node</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc">  <span class="kw">def</span> <span class="fn">print_all</span>(<span class="kw">self</span>):</span><span class="la">Walk through and print every node</span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">    curr = <span class="kw">self</span>.head</span><span class="la hi">Start at the head (first node)</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">    <span class="kw">while</span> curr:</span><span class="la hi">Keep going until curr is None</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">      <span class="fn">print</span>(curr.val)</span><span class="la">Print this node's value</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc">      curr = curr.next</span><span class="la hi">Move to next node</span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc">  <span class="kw">def</span> <span class="fn">reverse</span>(<span class="kw">self</span>):</span><span class="la">Flip the direction of all pointers</span></div>
+        <div class="code-line"><span class="ln">22</span><span class="lc">    prev, curr = <span class="kw">None</span>, <span class="kw">self</span>.head</span><span class="la hi">Two pointers: prev trails behind curr</span></div>
+        <div class="code-line"><span class="ln">23</span><span class="lc">    <span class="kw">while</span> curr:</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">24</span><span class="lc">      nxt = curr.next</span><span class="la hi">Save next before we overwrite it!</span></div>
+        <div class="code-line"><span class="ln">25</span><span class="lc">      curr.next = prev</span><span class="la hi">Flip: point backwards instead of forward</span></div>
+        <div class="code-line"><span class="ln">26</span><span class="lc">      prev = curr</span><span class="la">prev moves forward</span></div>
+        <div class="code-line"><span class="ln">27</span><span class="lc">      curr = nxt</span><span class="la">curr moves forward</span></div>
+        <div class="code-line"><span class="ln">28</span><span class="lc">    <span class="kw">self</span>.head = prev</span><span class="la hi">prev is now the new head</span></div>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-header"><h4>Slow/Fast Pointer (Find Middle)</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="cm"># Find the middle node</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc"><span class="kw">def</span> <span class="fn">find_middle</span>(head):</span><span class="la">head = first node of the list</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">  slow = head</span><span class="la hi">slow moves 1 step at a time</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">  fast = head</span><span class="la hi">fast moves 2 steps at a time</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">  <span class="kw">while</span> fast <span class="kw">and</span> fast.next:</span><span class="la hi">Stop when fast can't move 2 steps</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">    slow = slow.next</span><span class="la">slow: 1 step</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">    fast = fast.next.next</span><span class="la hi">fast: 2 steps (skip one node)</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">  <span class="kw">return</span> slow.val</span><span class="la hi">When fast is at end, slow is at middle!</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc"><span class="cm"># Detect a cycle (infinite loop)</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc"><span class="kw">def</span> <span class="fn">has_cycle</span>(head):</span><span class="la">Does the list loop back on itself?</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">  slow = fast = head</span><span class="la hi">Both start at the beginning</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">  <span class="kw">while</span> fast <span class="kw">and</span> fast.next:</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">    slow = slow.next</span><span class="la">slow: 1 step</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc">    fast = fast.next.next</span><span class="la">fast: 2 steps</span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">    <span class="kw">if</span> slow == fast:</span><span class="la hi">They met! Fast "lapped" slow → cycle!</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">      <span class="kw">return True</span></span><span class="la">Yes there's a cycle</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">  <span class="kw">return False</span></span><span class="la hi">fast reached end → no cycle</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip">Use a Linked List when you need fast insertions at the front. The slow/fast pointer trick (tortoise & hare) is used in 3 problems: finding middle, detecting cycles, and finding nth-from-end.</div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  3. STACK                                   -->
+<!-- ════════════════════════════════════════════ -->
+<section id="stack">
+  <h2>📚 3. Stack</h2>
+
+  <div class="explain">
+    <h3>What is a Stack?</h3>
+    <p>A stack follows the <strong>LIFO rule: Last In, First Out</strong>. The last item you put in is the first one you take out. Think of it as a pile.</p>
+    <p>You can only ever touch the <strong>top</strong>. You cannot reach into the middle.</p>
+    <p><strong>Push</strong> = add to top. <strong>Pop</strong> = remove from top. <strong>Peek</strong> = look at top without removing.</p>
+    <div class="analogy">A stack of plates in a cafeteria. You always take the top plate. The bottom plate is the first one placed but the last one taken.</div>
+    <div class="cx-row">
+      <span class="cx cx-g">Push: O(1)</span>
+      <span class="cx cx-g">Pop: O(1)</span>
+      <span class="cx cx-g">Peek: O(1)</span>
+    </div>
+  </div>
+
+  <!-- Stack diagram -->
+  <div class="diagram-wrap">
+    <div class="diagram-title">📊 Stack — LIFO (Last In, First Out)</div>
+    <div style="display:flex;gap:3rem;justify-content:center;align-items:flex-end;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-size:.7rem;color:var(--muted);margin-bottom:.5rem;">After: push(10), push(20), push(30)</div>
+        <div class="stack-arrow-label">← push(30) here ← pop() removes here</div>
+        <div class="stack-col">
+          <div class="stack-item stack-top">30  ← TOP</div>
+          <div class="stack-item">20</div>
+          <div class="stack-item">10</div>
+          <div class="stack-base">BOTTOM</div>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:.7rem;color:var(--muted);margin-bottom:.5rem;">After: pop() — removes 30</div>
+        <div class="stack-col" style="margin-top:1.6rem;">
+          <div class="stack-item stack-top">20  ← new TOP</div>
+          <div class="stack-item">10</div>
+          <div class="stack-base">BOTTOM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how-steps">
+    <h4>🔍 How it works step by step</h4>
+    <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Push</strong> — <code>stack.append(val)</code> in Python. Adds to the end of the list, which acts as the top of the stack.</div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Pop</strong> — <code>stack.pop()</code> removes AND returns the last item. This is the top of the stack.</div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Peek</strong> — <code>stack[-1]</code> reads the top item without removing it. The <code>-1</code> index means "last item".</div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Balanced brackets</strong> — Classic stack problem. Open brackets get pushed. When we see a closing bracket, we pop and check if it matches. If not → unbalanced.</div></div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-card">
+      <div class="code-header"><h4>Stack Class</h4><span class="badge badge-class">Class</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">class</span> <span class="cls">Stack</span>:</span><span class="la hi">Our custom Stack class</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">  <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>):</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">    <span class="kw">self</span>._items = []</span><span class="la hi">Internally, we use a Python list</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">  <span class="kw">def</span> <span class="fn">push</span>(<span class="kw">self</span>, val):</span><span class="la">Add item to top</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">    <span class="kw">self</span>._items.append(val)</span><span class="la hi">append = add to end = push to top</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">  <span class="kw">def</span> <span class="fn">pop</span>(<span class="kw">self</span>):</span><span class="la">Remove and return top item</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc">    <span class="kw">if</span> <span class="kw">self</span>.is_empty():</span><span class="la hi">Always check before popping!</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">      <span class="kw">raise</span> <span class="cls">IndexError</span>(<span class="str">"empty"</span>)</span><span class="la">Crash with a clear message</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">    <span class="kw">return self</span>._items.pop()</span><span class="la hi">list.pop() removes + returns last item</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">  <span class="kw">def</span> <span class="fn">peek</span>(<span class="kw">self</span>):</span><span class="la">Look at top WITHOUT removing</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">    <span class="kw">return self</span>._items[-<span class="num">1</span>]</span><span class="la hi">-1 = last item = top of stack</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">  <span class="kw">def</span> <span class="fn">is_empty</span>(<span class="kw">self</span>):</span><span class="la">Is the stack empty?</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">    <span class="kw">return</span> <span class="fn">len</span>(<span class="kw">self</span>._items) == <span class="num">0</span></span><span class="la hi">True if no items</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc">s = <span class="cls">Stack</span>()</span><span class="la">Create empty stack</span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc">s.push(<span class="num">10</span>)</span><span class="la">Stack: [10]</span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc">s.push(<span class="num">20</span>)</span><span class="la">Stack: [10, 20]</span></div>
+        <div class="code-line"><span class="ln">22</span><span class="lc">s.push(<span class="num">30</span>)</span><span class="la">Stack: [10, 20, 30]</span></div>
+        <div class="code-line"><span class="ln">23</span><span class="lc"><span class="fn">print</span>(s.peek())  <span class="cm"># 30</span></span><span class="la hi">Top = 30, not removed</span></div>
+        <div class="code-line"><span class="ln">24</span><span class="lc"><span class="fn">print</span>(s.pop())   <span class="cm"># 30</span></span><span class="la hi">30 is removed, stack: [10,20]</span></div>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-header"><h4>Balanced Brackets (Classic Problem)</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">def</span> <span class="fn">is_balanced</span>(text):</span><span class="la">Check "({[]})" → True, "([)]" → False</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">  stack = []</span><span class="la hi">Unmatched open brackets wait here</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">  pairs = {</span><span class="la">Map closing → its matching open</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">    <span class="str">')'</span>: <span class="str">'('</span>,</span><span class="la hi">) must match (</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">    <span class="str">'}'</span>: <span class="str">'{'</span>,</span><span class="la hi">} must match {</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">    <span class="str">']'</span>: <span class="str">'['</span></span><span class="la hi">] must match [</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">  }</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">  <span class="kw">for</span> ch <span class="kw">in</span> text:</span><span class="la">Look at each character</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc">    <span class="kw">if</span> ch <span class="kw">in</span> <span class="str">'({['</span>:</span><span class="la hi">It's an opening bracket</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">      stack.append(ch)</span><span class="la hi">Push it, wait for its match</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">    <span class="kw">elif</span> ch <span class="kw">in</span> pairs:</span><span class="la hi">It's a closing bracket</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">      <span class="kw">if not</span> stack:</span><span class="la">No open bracket waiting → bad!</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">        <span class="kw">return False</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">      <span class="kw">if</span> stack[-<span class="num">1</span>] != pairs[ch]:</span><span class="la hi">Top of stack must match this bracket</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc">        <span class="kw">return False</span></span><span class="la">Wrong match → bad!</span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">      stack.pop()</span><span class="la hi">Good match! Remove the open bracket</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">  <span class="kw">return</span> <span class="fn">len</span>(stack) == <span class="num">0</span></span><span class="la hi">True only if ALL brackets were matched</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc"><span class="fn">print</span>(<span class="fn">is_balanced</span>(<span class="str">"({[]})"</span>)) <span class="cm"># True</span></span><span class="la hi">All match perfectly</span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc"><span class="fn">print</span>(<span class="fn">is_balanced</span>(<span class="str">"([)]"</span>))   <span class="cm"># False</span></span><span class="la">Wrong order!</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip">Stacks are used everywhere: browser back button, undo in text editors, checking balanced brackets, and DFS (depth-first search) in graphs. In Python, a plain list works perfectly as a stack.</div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  4. QUEUE                                   -->
+<!-- ════════════════════════════════════════════ -->
+<section id="queue">
+  <h2>🚶 4. Queue</h2>
+
+  <div class="explain">
+    <h3>What is a Queue?</h3>
+    <p>A queue follows <strong>FIFO: First In, First Out</strong>. The first item added is the first one removed. It's the opposite of a stack.</p>
+    <p><strong>Enqueue</strong> = add to the back. <strong>Dequeue</strong> = remove from the front.</p>
+    <p>Use Python's <code>collections.deque</code> — NOT a plain list. With a plain list, removing from the front is O(n) because everything shifts. With deque, it's O(1).</p>
+    <div class="analogy">A line at a supermarket. The first customer in line is served first. New customers join at the back.</div>
+    <div class="cx-row">
+      <span class="cx cx-g">Enqueue: O(1)</span>
+      <span class="cx cx-g">Dequeue: O(1)</span>
+      <span class="cx cx-g">Peek: O(1)</span>
+    </div>
+  </div>
+
+  <div class="diagram-wrap">
+    <div class="diagram-title">📊 Queue — FIFO (First In, First Out) — dequeue from front, enqueue at back</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+      <div style="display:flex;align-items:center;gap:0;">
+        <div style="font-size:.7rem;color:var(--green);font-weight:800;margin-right:.5rem;">DEQUEUE →</div>
+        <div class="ll-node" style="border-color:var(--green);">
+          <div class="ll-data" style="border-color:var(--border);color:var(--green);">A</div>
+          <div class="ll-ptr" style="font-size:.6rem;">FRONT</div>
+        </div>
+        <div style="width:20px;height:2px;background:var(--border);"></div>
+        <div class="ll-node">
+          <div class="ll-data" style="border-color:var(--border);">B</div>
+          <div class="ll-ptr"></div>
+        </div>
+        <div style="width:20px;height:2px;background:var(--border);"></div>
+        <div class="ll-node">
+          <div class="ll-data" style="border-color:var(--border);">C</div>
+          <div class="ll-ptr"></div>
+        </div>
+        <div style="width:20px;height:2px;background:var(--border);"></div>
+        <div class="ll-node" style="border-color:var(--pink);">
+          <div class="ll-data" style="border-color:var(--border);color:var(--pink);">D</div>
+          <div class="ll-ptr" style="font-size:.6rem;">BACK</div>
+        </div>
+        <div style="font-size:.7rem;color:var(--pink);font-weight:800;margin-left:.5rem;">← ENQUEUE</div>
+      </div>
+      <p style="color:var(--muted);font-size:.77rem;">A joined first → A leaves first. D joined last → D leaves last.</p>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-card">
+      <div class="code-header"><h4>Queue Class</h4><span class="badge badge-class">Class</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">from</span> collections <span class="kw">import</span> deque</span><span class="la hi">Import deque — double-ended queue</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc"><span class="kw">class</span> <span class="cls">Queue</span>:</span><span class="la hi">Our Queue wrapper class</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">  <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>):</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">    <span class="kw">self</span>._q = deque()</span><span class="la hi">deque is faster than list for queues</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">  <span class="kw">def</span> <span class="fn">enqueue</span>(<span class="kw">self</span>, val):</span><span class="la">Add to back</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">    <span class="kw">self</span>._q.append(val)</span><span class="la hi">append() adds to the RIGHT (back)</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">  <span class="kw">def</span> <span class="fn">dequeue</span>(<span class="kw">self</span>):</span><span class="la">Remove from front</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">    <span class="kw">return self</span>._q.popleft()</span><span class="la hi">popleft() removes from LEFT (front) O(1)</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">  <span class="kw">def</span> <span class="fn">front</span>(<span class="kw">self</span>):</span><span class="la">Peek at front without removing</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">    <span class="kw">return self</span>._q[<span class="num">0</span>]</span><span class="la hi">Index 0 = front of queue</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">q = <span class="cls">Queue</span>()</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">q.enqueue(<span class="str">'A'</span>)</span><span class="la">Queue: [A]</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">q.enqueue(<span class="str">'B'</span>)</span><span class="la">Queue: [A, B]</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc">q.enqueue(<span class="str">'C'</span>)</span><span class="la">Queue: [A, B, C]</span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc"><span class="fn">print</span>(q.dequeue()) <span class="cm"># 'A'</span></span><span class="la hi">First in, first out. A leaves first.</span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc"><span class="fn">print</span>(q.front())   <span class="cm"># 'B'</span></span><span class="la">B is now at the front</span></div>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-header"><h4>BFS with Queue (Level-by-Level Search)</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">from</span> collections <span class="kw">import</span> deque</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc"><span class="kw">def</span> <span class="fn">bfs</span>(graph, start):</span><span class="la">BFS = visit nodes level by level</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">  visited = {start}</span><span class="la hi">Set of already-visited nodes</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">  queue   = deque([start])</span><span class="la hi">Queue starts with just the start node</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">  result  = []</span><span class="la">Order we visit nodes</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">  <span class="kw">while</span> queue:</span><span class="la hi">Keep going while queue isn't empty</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">    node = queue.popleft()</span><span class="la hi">Take the FRONT node (oldest)</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc">    result.append(node)</span><span class="la">Record that we visited it</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">    <span class="kw">for</span> nbr <span class="kw">in</span> graph[node]:</span><span class="la hi">Look at all its neighbors</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">      <span class="kw">if</span> nbr <span class="kw">not in</span> visited:</span><span class="la">Not visited yet?</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">        visited.add(nbr)</span><span class="la hi">Mark it as visited NOW</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">        queue.append(nbr)</span><span class="la hi">Add to queue — visit it soon</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">  <span class="kw">return</span> result</span><span class="la">Visited order</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">g = {<span class="str">'A'</span>:[<span class="str">'B'</span>,<span class="str">'C'</span>], <span class="str">'B'</span>:[<span class="str">'D'</span>],</span><span class="la hi">Graph as a dict: key=node, val=neighbors</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">     <span class="str">'C'</span>:[<span class="str">'D'</span>], <span class="str">'D'</span>:[]}</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc"><span class="fn">print</span>(<span class="fn">bfs</span>(g, <span class="str">'A'</span>))</span><span class="la hi">['A','B','C','D'] — level by level</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip">Queue = BFS (Breadth First Search). BFS explores level by level, so it finds the SHORTEST PATH in an unweighted graph. Always use <code>deque</code>, not a plain list.</div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  5. HASH TABLE                              -->
+<!-- ════════════════════════════════════════════ -->
+<section id="hashtable">
+  <h2>#️⃣ 5. Hash Table (Dictionary)</h2>
+
+  <div class="explain">
+    <h3>What is a Hash Table?</h3>
+    <p>A hash table stores <strong>key-value pairs</strong>. You give it a key, it instantly gives you the value. It does this using a <strong>hash function</strong> — a formula that converts your key (like "apple") into a number (an index in an array).</p>
+    <p>Python's built-in <code>dict</code> is a hash table. So is <code>set</code>.</p>
+    <p><strong>Collision</strong>: Two keys hash to the same slot. Python handles this automatically.</p>
+    <div class="analogy">A dictionary book. You look up "apple" and instantly jump to the right page. You don't read every page — the alphabet (hash function) tells you where to go.</div>
+    <div class="cx-row">
+      <span class="cx cx-g">Get: O(1) avg</span>
+      <span class="cx cx-g">Set: O(1) avg</span>
+      <span class="cx cx-g">Delete: O(1) avg</span>
+      <span class="cx cx-r">Worst case: O(n)</span>
+    </div>
+  </div>
+
+  <!-- Hash diagram -->
+  <div class="diagram-wrap">
+    <div class="diagram-title">📊 Hash Table: Key → hash() → bucket index → value</div>
+    <div class="hash-wrap">
+      <div class="hash-keys">
+        <div style="font-size:.65rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem;">Keys</div>
+        <div class="hash-key">"name"</div>
+        <div class="hash-key">"age"</div>
+        <div class="hash-key">"city"</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem;">
+        <div style="font-size:1.5rem;">→</div>
+      </div>
+      <div class="hash-fn">
+        hash()<br>function<br><span style="font-size:.65rem;color:var(--muted);">key → number</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem;">
+        <div style="font-size:1.5rem;">→</div>
+      </div>
+      <div class="hash-buckets">
+        <div style="font-size:.65rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.3rem;">Buckets</div>
+        <div class="hash-bucket"><div class="hash-bucket-idx">0</div><div class="hash-bucket-cell">(empty)</div></div>
+        <div class="hash-bucket"><div class="hash-bucket-idx">1</div><div class="hash-bucket-cell filled">"name":"Alice"</div></div>
+        <div class="hash-bucket"><div class="hash-bucket-idx">2</div><div class="hash-bucket-cell">(empty)</div></div>
+        <div class="hash-bucket"><div class="hash-bucket-idx">3</div><div class="hash-bucket-cell filled">"age":25</div></div>
+        <div class="hash-bucket"><div class="hash-bucket-idx">4</div><div class="hash-bucket-cell filled">"city":"NY"</div></div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.77rem;margin-top:.8rem;">hash("name") → 1 &nbsp;|&nbsp; hash("age") → 3 &nbsp;|&nbsp; hash("city") → 4 &nbsp;|&nbsp; All lookups are instant!</p>
+  </div>
+
+  <div class="code-section">
+    <div class="code-card">
+      <div class="code-header"><h4>Hash Map Class</h4><span class="badge badge-class">Class</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">class</span> <span class="cls">HashMap</span>:</span><span class="la hi">Simple hash map with chaining</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">  <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, size=<span class="num">16</span>):</span><span class="la">16 buckets by default</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">    <span class="kw">self</span>.buckets = [[] <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(size)]</span><span class="la hi">16 empty lists (buckets)</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">    <span class="kw">self</span>.size = size</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">  <span class="kw">def</span> <span class="fn">_idx</span>(<span class="kw">self</span>, key):</span><span class="la">Convert key to bucket number</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">    <span class="kw">return</span> <span class="fn">hash</span>(key) % <span class="kw">self</span>.size</span><span class="la hi">% keeps it within 0..15</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc">  <span class="kw">def</span> <span class="fn">put</span>(<span class="kw">self</span>, key, val):</span><span class="la">Store key → value</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">    bucket = <span class="kw">self</span>.buckets[<span class="kw">self</span>._idx(key)]</span><span class="la hi">Find the right bucket</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">    <span class="kw">for</span> i, (k, v) <span class="kw">in</span> <span class="fn">enumerate</span>(bucket):</span><span class="la">Check if key already exists</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">      <span class="kw">if</span> k == key:</span><span class="la hi">Found existing key → update it</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">        bucket[i] = (key, val); <span class="kw">return</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">    bucket.append((key, val))</span><span class="la hi">New key → append (key,val) pair</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">  <span class="kw">def</span> <span class="fn">get</span>(<span class="kw">self</span>, key):</span><span class="la">Retrieve value by key</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">    <span class="kw">for</span> k, v <span class="kw">in</span> <span class="kw">self</span>.buckets[<span class="kw">self</span>._idx(key)]:</span><span class="la hi">Go to the right bucket, search it</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">      <span class="kw">if</span> k == key: <span class="kw">return</span> v</span><span class="la">Found it!</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc">    <span class="kw">return None</span></span><span class="la hi">Key not found</span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc">hm = <span class="cls">HashMap</span>()</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">22</span><span class="lc">hm.put(<span class="str">"name"</span>, <span class="str">"Alice"</span>)</span><span class="la hi">Store "name" → "Alice"</span></div>
+        <div class="code-line"><span class="ln">23</span><span class="lc"><span class="fn">print</span>(hm.get(<span class="str">"name"</span>)) <span class="cm"># Alice</span></span><span class="la hi">Instant lookup!</span></div>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-header"><h4>Python dict Patterns</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">from</span> collections <span class="kw">import</span> Counter</span><span class="la hi">Counter counts occurrences automatically</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc"><span class="cm"># Python dict basics</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">d = {<span class="str">"a"</span>:<span class="num">1</span>, <span class="str">"b"</span>:<span class="num">2</span>}</span><span class="la hi">Create dict with key:value pairs</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">d[<span class="str">"c"</span>] = <span class="num">3</span></span><span class="la">Add new key "c" with value 3</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">d.get(<span class="str">"z"</span>, <span class="num">0</span>)</span><span class="la hi">Safe: returns 0 if "z" not in dict</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc"><span class="str">"a"</span> <span class="kw">in</span> d  <span class="cm"># True</span></span><span class="la hi">Check membership — O(1)!</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc"><span class="cm"># Count character frequency</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">word = <span class="str">"hello"</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">freq = Counter(word)</span><span class="la hi">{'h':1, 'e':1, 'l':2, 'o':1}</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc"><span class="fn">print</span>(freq[<span class="str">'l'</span>])  <span class="cm"># 2</span></span><span class="la">'l' appears 2 times</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc"><span class="cm"># Two Sum using a dict</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc"><span class="kw">def</span> <span class="fn">two_sum</span>(nums, target):</span><span class="la">Find indices that sum to target</span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">  seen = {}</span><span class="la hi">Remember: {number: index}</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">  <span class="kw">for</span> i, n <span class="kw">in</span> <span class="fn">enumerate</span>(nums):</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">    need = target - n</span><span class="la hi">If n=2 and target=9, we need 7</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc">    <span class="kw">if</span> need <span class="kw">in</span> seen:</span><span class="la hi">Did we see 7 before? O(1) lookup!</span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc">      <span class="kw">return</span> [seen[need], i]</span><span class="la">Found it! Return both indices</span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc">    seen[n] = i</span><span class="la hi">Nope. Remember n for future use</span></div>
+        <div class="code-line"><span class="ln">22</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">23</span><span class="lc"><span class="fn">print</span>(<span class="fn">two_sum</span>([<span class="num">2</span>,<span class="num">7</span>,<span class="num">11</span>], <span class="num">9</span>)) <span class="cm"># [0,1]</span></span><span class="la hi">2+7=9 → at indices 0 and 1</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip">Hash tables turn many O(n²) problems into O(n). Whenever you find yourself searching an array over and over, put it in a dict instead. The Two Sum problem is the #1 example of this trick.</div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  6. BINARY TREE                             -->
+<!-- ════════════════════════════════════════════ -->
+<section id="tree">
+  <h2>🌳 6. Binary Tree & BST</h2>
+
+  <div class="explain">
+    <h3>What is a Binary Tree?</h3>
+    <p>A tree is like a family tree. There's one <strong>root</strong> at the top. Each node can have up to <strong>2 children</strong> (left and right). Nodes with no children are called <strong>leaves</strong>.</p>
+    <p>A <strong>Binary Search Tree (BST)</strong> has a special rule: <strong>everything to the left is smaller, everything to the right is larger</strong>. This makes searching very fast.</p>
+    <p><strong>Traversal</strong> means visiting every node. There are 4 ways: Inorder (left→root→right), Preorder (root→left→right), Postorder (left→right→root), and Level-order (row by row).</p>
+    <div class="analogy">A company org chart. The CEO is the root. Each manager has up to 2 direct reports. To find someone, you follow the branches down.</div>
+    <div class="cx-row">
+      <span class="cx cx-g">BST search (balanced): O(log n)</span>
+      <span class="cx cx-r">BST search (unbalanced): O(n)</span>
+      <span class="cx cx-y">Any traversal: O(n)</span>
+    </div>
+  </div>
+
+  <!-- CSS Tree diagram -->
+  <div class="diagram-wrap">
+    <div class="diagram-title">📊 Binary Search Tree — Left &lt; Root &lt; Right at every node</div>
+    <div class="tree-wrap">
+      <!-- Level 0: root -->
+      <div class="tree-level">
+        <div class="tree-node-wrap">
+          <div style="font-size:.65rem;color:var(--pink);font-weight:800;margin-bottom:.3rem;">ROOT</div>
+          <div class="tree-node root-node">8</div>
+        </div>
+      </div>
+      <!-- connector lines -->
+      <div style="display:flex;justify-content:center;gap:4rem;margin-bottom:0;">
+        <div style="width:2px;height:20px;background:var(--border);"></div>
+        <div style="width:2px;height:20px;background:var(--border);"></div>
+      </div>
+      <!-- Level 1 -->
+      <div class="tree-level">
+        <div class="tree-node-wrap"><div class="tree-node" style="border-color:var(--yellow);color:var(--yellow);">3</div><div style="font-size:.62rem;color:var(--muted);margin-top:.2rem;">LEFT (3&lt;8)</div></div>
+        <div style="width:4rem;"></div>
+        <div class="tree-node-wrap"><div class="tree-node" style="border-color:var(--yellow);color:var(--yellow);">10</div><div style="font-size:.62rem;color:var(--muted);margin-top:.2rem;">RIGHT (10&gt;8)</div></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:1rem;margin-bottom:0;">
+        <div style="width:2px;height:18px;background:var(--border);margin-right:1.5rem;"></div>
+        <div style="width:2px;height:18px;background:var(--border);margin-right:3rem;"></div>
+        <div style="width:2px;height:18px;background:var(--border);"></div>
+        <div style="width:2px;height:18px;background:var(--border);"></div>
+      </div>
+      <!-- Level 2 -->
+      <div class="tree-level">
+        <div class="tree-node-wrap"><div class="tree-node leaf-node">1</div></div>
+        <div class="tree-node-wrap"><div class="tree-node leaf-node">6</div></div>
+        <div class="tree-node-wrap"><div class="tree-node leaf-node">9</div></div>
+        <div class="tree-node-wrap"><div class="tree-node leaf-node">14</div></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:2rem;margin-top:.3rem;">
+        <div style="font-size:.6rem;color:var(--blue);text-align:center;">LEAF</div>
+        <div style="font-size:.6rem;color:var(--blue);text-align:center;">LEAF</div>
+        <div style="font-size:.6rem;color:var(--blue);text-align:center;">LEAF</div>
+        <div style="font-size:.6rem;color:var(--blue);text-align:center;">LEAF</div>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.77rem;margin-top:.8rem;">Inorder traversal gives sorted output: 1, 3, 6, 8, 9, 10, 14 ✓</p>
+  </div>
+
+  <div class="code-section">
+    <div class="code-card">
+      <div class="code-header"><h4>BST Class</h4><span class="badge badge-class">Class</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">class</span> <span class="cls">Node</span>:</span><span class="la hi">One node in the tree</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">  <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>, val):</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">    <span class="kw">self</span>.val   = val</span><span class="la hi">The data stored</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">    <span class="kw">self</span>.left  = <span class="kw">None</span></span><span class="la hi">Left child (smaller values)</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">    <span class="kw">self</span>.right = <span class="kw">None</span></span><span class="la hi">Right child (larger values)</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc"><span class="kw">class</span> <span class="cls">BST</span>:</span><span class="la hi">Binary Search Tree</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">  <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>):</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc">    <span class="kw">self</span>.root = <span class="kw">None</span></span><span class="la hi">Empty tree has no root yet</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">  <span class="kw">def</span> <span class="fn">insert</span>(<span class="kw">self</span>, val):</span><span class="la">Add a new value</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">    <span class="kw">self</span>.root = <span class="kw">self</span>._ins(<span class="kw">self</span>.root, val)</span><span class="la hi">Call helper, save result back</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">  <span class="kw">def</span> <span class="fn">_ins</span>(<span class="kw">self</span>, node, val):</span><span class="la">Recursive helper</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc">    <span class="kw">if not</span> node:</span><span class="la hi">Empty spot found! Put node here</span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">      <span class="kw">return</span> <span class="cls">Node</span>(val)</span><span class="la">Create and return the new node</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">    <span class="kw">if</span> val &lt; node.val:</span><span class="la hi">Smaller → go LEFT</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">      node.left = <span class="kw">self</span>._ins(node.left, val)</span><span class="la">Recurse into left subtree</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc">    <span class="kw">else</span>:</span><span class="la hi">Larger → go RIGHT</span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc">      node.right = <span class="kw">self</span>._ins(node.right, val)</span><span class="la">Recurse into right subtree</span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc">    <span class="kw">return</span> node</span><span class="la hi">Return this node (unchanged) back up</span></div>
+        <div class="code-line"><span class="ln">22</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">23</span><span class="lc">  <span class="kw">def</span> <span class="fn">inorder</span>(<span class="kw">self</span>, node, res=[]):</span><span class="la">Left→Root→Right traversal</span></div>
+        <div class="code-line"><span class="ln">24</span><span class="lc">    <span class="kw">if</span> node:</span><span class="la hi">Base case: if node is None, stop</span></div>
+        <div class="code-line"><span class="ln">25</span><span class="lc">      <span class="kw">self</span>.inorder(node.left, res)</span><span class="la hi">1. Go all the way left first</span></div>
+        <div class="code-line"><span class="ln">26</span><span class="lc">      res.append(node.val)</span><span class="la hi">2. Visit this node (add to list)</span></div>
+        <div class="code-line"><span class="ln">27</span><span class="lc">      <span class="kw">self</span>.inorder(node.right, res)</span><span class="la hi">3. Then go right</span></div>
+        <div class="code-line"><span class="ln">28</span><span class="lc">    <span class="kw">return</span> res</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">29</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">30</span><span class="lc">t = <span class="cls">BST</span>()</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">31</span><span class="lc"><span class="kw">for</span> v <span class="kw">in</span> [<span class="num">8</span>,<span class="num">3</span>,<span class="num">10</span>,<span class="num">1</span>,<span class="num">6</span>]: t.insert(v)</span><span class="la hi">Insert values one by one</span></div>
+        <div class="code-line"><span class="ln">32</span><span class="lc"><span class="fn">print</span>(t.inorder(t.root, []))</span><span class="la hi">[1,3,6,8,10] — sorted output!</span></div>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-header"><h4>Tree Traversals (Normal Code)</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">class</span> <span class="cls">N</span>:</span><span class="la">Short name for Node</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">  <span class="kw">def</span> <span class="fn">__init__</span>(<span class="kw">self</span>,v,l=<span class="kw">None</span>,r=<span class="kw">None</span>):</span><span class="la hi">val, left child, right child</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">    <span class="kw">self</span>.val=v;<span class="kw">self</span>.left=l;<span class="kw">self</span>.right=r</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc"><span class="cm"># Build: root=8, left=3(1,6), right=10(_,14)</span></span><span class="la hi">Build the tree from the diagram above</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">root = <span class="cls">N</span>(<span class="num">8</span>, <span class="cls">N</span>(<span class="num">3</span>,<span class="cls">N</span>(<span class="num">1</span>),<span class="cls">N</span>(<span class="num">6</span>)), <span class="cls">N</span>(<span class="num">10</span>,<span class="cls">N</span>(<span class="num">9</span>),<span class="cls">N</span>(<span class="num">14</span>)))</span><span class="la hi">Nested N() = nested tree structure</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc"><span class="cm"># Inorder: Left → Root → Right</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc"><span class="kw">def</span> <span class="fn">inorder</span>(n):</span><span class="la">Returns nodes in SORTED order for BST</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">  <span class="kw">if not</span> n: <span class="kw">return</span> []</span><span class="la hi">Base case: empty node returns nothing</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">  <span class="kw">return</span> <span class="fn">inorder</span>(n.left)+[n.val]+<span class="fn">inorder</span>(n.right)</span><span class="la hi">Left + me + Right</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc"><span class="cm"># Find max depth of tree</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc"><span class="kw">def</span> <span class="fn">max_depth</span>(n):</span><span class="la">How tall is the tree?</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc">  <span class="kw">if not</span> n: <span class="kw">return</span> <span class="num">0</span></span><span class="la hi">Empty node has depth 0</span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">  L = <span class="fn">max_depth</span>(n.left)</span><span class="la hi">Depth of left side</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">  R = <span class="fn">max_depth</span>(n.right)</span><span class="la hi">Depth of right side</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">  <span class="kw">return</span> <span class="num">1</span> + <span class="fn">max</span>(L, R)</span><span class="la hi">My depth = 1 + deeper of the two sides</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc"><span class="fn">print</span>(<span class="fn">inorder</span>(root))</span><span class="la hi">[1,3,6,8,9,10,14] — sorted!</span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc"><span class="fn">print</span>(<span class="fn">max_depth</span>(root)) <span class="cm"># 3</span></span><span class="la hi">3 levels deep</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip">The key insight: <strong>tree problems almost always use recursion</strong>. At each node, solve the problem for left subtree, solve for right subtree, then combine. Inorder BST traversal always gives sorted output.</div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  7. SORTING                                 -->
+<!-- ════════════════════════════════════════════ -->
+<section id="sorting">
+  <h2>📊 7. Sorting Algorithms</h2>
+
+  <div class="explain">
+    <h3>What is Sorting?</h3>
+    <p>Sorting arranges elements in order (usually ascending). Python has a <strong>built-in sort</strong> that is best for real work. The algorithms below teach the concepts behind how sorting works.</p>
+    <p><strong>Bubble Sort</strong>: Simplest — compare neighbors, swap if wrong order. Repeat until sorted. Slow but easy to understand.</p>
+    <p><strong>Merge Sort</strong>: Divide array in half, sort each half, merge together. Uses divide & conquer. Always O(n log n).</p>
+    <p><strong>Quick Sort</strong>: Pick a pivot, put smaller items left, larger items right, recurse. Fast in practice.</p>
+    <div class="analogy">Bubble sort is like sorting a hand of playing cards by comparing each adjacent pair. Merge sort is like splitting your hand in two, having a friend sort each half, then you merge them together one card at a time.</div>
+  </div>
+
+  <div class="diagram-wrap">
+    <div class="diagram-title">📊 Bubble Sort Step-by-Step on [5, 3, 8, 1]</div>
+    <div style="display:flex;flex-direction:column;gap:.6rem;padding:.5rem;">
+      <div style="display:flex;align-items:center;gap:.7rem;">
+        <div style="font-size:.7rem;color:var(--muted);width:60px;">Start:</div>
+        <div class="arr-row" style="gap:.25rem;">
+          <div class="arr-box">5</div>
+          <div class="arr-box">3</div>
+          <div class="arr-box">8</div>
+          <div class="arr-box">1</div>
+        </div>
+        <div style="font-size:.7rem;color:var(--muted);">Compare 5,3 → swap!</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.7rem;">
+        <div style="font-size:.7rem;color:var(--muted);width:60px;">Pass 1:</div>
+        <div class="arr-row" style="gap:.25rem;">
+          <div class="arr-box" style="border-color:var(--green);color:var(--green);">3</div>
+          <div class="arr-box">5</div>
+          <div class="arr-box">8</div>
+          <div class="arr-box" style="border-color:var(--yellow);color:var(--yellow);">1</div>
+        </div>
+        <div style="font-size:.7rem;color:var(--muted);">8,1 → swap. 8 bubbled to end</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.7rem;">
+        <div style="font-size:.7rem;color:var(--muted);width:60px;">Pass 2:</div>
+        <div class="arr-row" style="gap:.25rem;">
+          <div class="arr-box">3</div>
+          <div class="arr-box">5</div>
+          <div class="arr-box" style="border-color:var(--yellow);color:var(--yellow);">1</div>
+          <div class="arr-box" style="border-color:var(--accent);color:var(--accent);">8✓</div>
+        </div>
+        <div style="font-size:.7rem;color:var(--muted);">5,1 → swap</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.7rem;">
+        <div style="font-size:.7rem;color:var(--muted);width:60px;">Done:</div>
+        <div class="arr-row" style="gap:.25rem;">
+          <div class="arr-box" style="border-color:var(--green);color:var(--green);">1</div>
+          <div class="arr-box" style="border-color:var(--green);color:var(--green);">3</div>
+          <div class="arr-box" style="border-color:var(--green);color:var(--green);">5</div>
+          <div class="arr-box" style="border-color:var(--green);color:var(--green);">8</div>
+        </div>
+        <div style="font-size:.7rem;color:var(--green);font-weight:700;">Sorted! ✓</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-card">
+      <div class="code-header"><h4>Merge Sort Class</h4><span class="badge badge-class">Class</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">class</span> <span class="cls">MergeSort</span>:</span><span class="la hi">Divide and conquer sorting</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">  <span class="kw">def</span> <span class="fn">sort</span>(<span class="kw">self</span>, arr):</span><span class="la">Main sort entry point</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">    <span class="kw">if</span> <span class="fn">len</span>(arr) &lt;= <span class="num">1</span>:</span><span class="la hi">Base case: 0 or 1 items = already sorted</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">      <span class="kw">return</span> arr</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">    mid   = <span class="fn">len</span>(arr) // <span class="num">2</span></span><span class="la hi">Find the middle point</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">    left  = <span class="kw">self</span>.sort(arr[:mid])</span><span class="la hi">Sort left half (recursive!)</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">    right = <span class="kw">self</span>.sort(arr[mid:])</span><span class="la hi">Sort right half (recursive!)</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">    <span class="kw">return self</span>._merge(left, right)</span><span class="la hi">Merge two sorted halves</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">  <span class="kw">def</span> <span class="fn">_merge</span>(<span class="kw">self</span>, L, R):</span><span class="la">Combine two sorted lists into one</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">    result, i, j = [], <span class="num">0</span>, <span class="num">0</span></span><span class="la hi">i=left pointer, j=right pointer</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">    <span class="kw">while</span> i &lt; <span class="fn">len</span>(L) <span class="kw">and</span> j &lt; <span class="fn">len</span>(R):</span><span class="la">While both halves have items</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">      <span class="kw">if</span> L[i] &lt;= R[j]:</span><span class="la hi">Left item is smaller</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">        result.append(L[i]); i += <span class="num">1</span></span><span class="la">Take from left</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc">      <span class="kw">else</span>:</span><span class="la hi">Right item is smaller</span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">        result.append(R[j]); j += <span class="num">1</span></span><span class="la">Take from right</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">    <span class="kw">return</span> result + L[i:] + R[j:]</span><span class="la hi">Add leftover items from either side</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc">ms = <span class="cls">MergeSort</span>()</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc"><span class="fn">print</span>(ms.sort([<span class="num">5</span>,<span class="num">3</span>,<span class="num">8</span>,<span class="num">1</span>]))</span><span class="la hi">[1, 3, 5, 8]</span></div>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-header"><h4>Bubble Sort + Python Built-in</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="cm"># ── Bubble Sort ─────────────────────────</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc"><span class="kw">def</span> <span class="fn">bubble_sort</span>(arr):</span><span class="la">O(n²) — slow but simple</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">  n = <span class="fn">len</span>(arr)</span><span class="la hi">How many items?</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">  <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(n):</span><span class="la hi">n passes total</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">    <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(n-i-<span class="num">1</span>):</span><span class="la hi">Each pass, last i items are sorted</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">      <span class="kw">if</span> arr[j] > arr[j+<span class="num">1</span>]:</span><span class="la hi">Neighbors in wrong order?</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">        arr[j],arr[j+<span class="num">1</span>]=arr[j+<span class="num">1</span>],arr[j]</span><span class="la hi">Swap them! Python swap syntax</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">  <span class="kw">return</span> arr</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc"><span class="fn">print</span>(<span class="fn">bubble_sort</span>([<span class="num">5</span>,<span class="num">3</span>,<span class="num">8</span>,<span class="num">1</span>]))</span><span class="la hi">[1, 3, 5, 8]</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc"><span class="cm"># ── Python Built-in (USE THIS!) ─────────</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">arr = [<span class="num">5</span>, <span class="num">3</span>, <span class="num">8</span>, <span class="num">1</span>]</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">arr.sort()</span><span class="la hi">Sorts in-place. Modifies arr directly.</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc"><span class="fn">print</span>(arr)  <span class="cm"># [1, 3, 5, 8]</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">arr2 = <span class="fn">sorted</span>(arr)</span><span class="la hi">Returns NEW sorted list. Original unchanged.</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">arr.sort(reverse=<span class="kw">True</span>)</span><span class="la hi">Sort descending</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc">words = [<span class="str">'banana'</span>,<span class="str">'apple'</span>,<span class="str">'cherry'</span>]</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc">words.sort(key=<span class="fn">len</span>)</span><span class="la hi">Sort by length: apple, banana, cherry</span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc"><span class="cm"># Sort by custom rule</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">22</span><span class="lc">pairs = [(<span class="num">1</span>,<span class="num">3</span>),(<span class="num">2</span>,<span class="num">1</span>),(<span class="num">3</span>,<span class="num">2</span>)]</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">23</span><span class="lc">pairs.sort(key=<span class="kw">lambda</span> x: x[<span class="num">1</span>])</span><span class="la hi">Sort by second element of each pair</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip">In real interviews and code, <strong>always use Python's built-in <code>sort()</code></strong> — it's Timsort, always O(n log n), stable, and battle-tested. Only implement sorting algorithms if specifically asked to.</div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  8. BINARY SEARCH                           -->
+<!-- ════════════════════════════════════════════ -->
+<section id="bsearch">
+  <h2>🔍 8. Binary Search</h2>
+
+  <div class="explain">
+    <h3>What is Binary Search?</h3>
+    <p>Binary search only works on a <strong>sorted array</strong>. The idea: instead of checking every item, always check the <strong>middle item</strong>. If your target is smaller, look only in the left half. If larger, look only in the right half. Each step <strong>cuts the search space in half</strong>.</p>
+    <p>This is why it's O(log n) — if you have 1 million items, you need at most 20 comparisons (log₂(1,000,000) ≈ 20).</p>
+    <div class="analogy">Guessing a number 1-100. Friend says "higher" or "lower". Optimal: always guess the middle. Guess 50 → too low → guess 75 → too high → guess 62... done in 7 guesses maximum.</div>
+    <div class="cx-row">
+      <span class="cx cx-g">Binary Search: O(log n)</span>
+      <span class="cx cx-r">Linear Search: O(n)</span>
+    </div>
+  </div>
+
+  <div class="diagram-wrap">
+    <div class="diagram-title">📊 Binary Search: Find 7 in [1, 3, 5, 7, 9, 11, 13]</div>
+    <div style="display:flex;flex-direction:column;gap:.8rem;padding:.5rem;">
+      <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
+        <div style="font-size:.7rem;color:var(--muted);width:80px;">Step 1:</div>
+        <div class="arr-row" style="gap:.25rem;">
+          <div class="arr-box" style="border-color:var(--yellow);color:var(--yellow);">1<div style="font-size:.5rem;color:var(--yellow);">lo</div></div>
+          <div class="arr-box">3</div>
+          <div class="arr-box">5</div>
+          <div class="arr-box" style="border-color:var(--pink);color:var(--pink);">7<div style="font-size:.5rem;color:var(--pink);">mid</div></div>
+          <div class="arr-box">9</div>
+          <div class="arr-box">11</div>
+          <div class="arr-box" style="border-color:var(--yellow);color:var(--yellow);">13<div style="font-size:.5rem;color:var(--yellow);">hi</div></div>
+        </div>
+        <div style="font-size:.7rem;color:var(--green);">mid=7 == target! ✓ Found!</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;">
+        <div style="font-size:.7rem;color:var(--muted);width:80px;">Finding 9:</div>
+        <div class="arr-row" style="gap:.25rem;">
+          <div class="arr-box">1</div><div class="arr-box">3</div><div class="arr-box">5</div>
+          <div class="arr-box" style="border-color:var(--pink);color:var(--pink);">7<div style="font-size:.5rem;color:var(--pink);">mid</div></div>
+          <div class="arr-box" style="border-color:var(--yellow);color:var(--yellow);">9</div>
+          <div class="arr-box" style="border-color:var(--yellow);color:var(--yellow);">11</div>
+          <div class="arr-box" style="border-color:var(--yellow);color:var(--yellow);">13</div>
+        </div>
+        <div style="font-size:.7rem;color:var(--muted);">9 &gt; 7 → search RIGHT half only</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-card">
+      <div class="code-header"><h4>Binary Search Class</h4><span class="badge badge-class">Class</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">class</span> <span class="cls">BinarySearch</span>:</span><span class="la hi">Binary search — REQUIRES sorted array</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">  <span class="kw">def</span> <span class="fn">search</span>(<span class="kw">self</span>, arr, target):</span><span class="la">Find index of target. -1 if not found.</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">    lo  = <span class="num">0</span></span><span class="la hi">Left boundary — starts at beginning</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">    hi  = <span class="fn">len</span>(arr) - <span class="num">1</span></span><span class="la hi">Right boundary — starts at end</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">    <span class="kw">while</span> lo &lt;= hi:</span><span class="la hi">Keep going while search space is valid</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">      mid = (lo + hi) // <span class="num">2</span></span><span class="la hi">Middle index. // = integer division</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">      <span class="kw">if</span> arr[mid] == target:</span><span class="la hi">Found it!</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">        <span class="kw">return</span> mid</span><span class="la">Return the index</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc">      <span class="kw">elif</span> arr[mid] &lt; target:</span><span class="la hi">Middle too small → target is RIGHT</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">        lo = mid + <span class="num">1</span></span><span class="la hi">Move left boundary past mid</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">      <span class="kw">else</span>:</span><span class="la hi">Middle too big → target is LEFT</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">        hi = mid - <span class="num">1</span></span><span class="la hi">Move right boundary before mid</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">    <span class="kw">return</span> -<span class="num">1</span></span><span class="la hi">Loop ended → not in array</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc">bs = <span class="cls">BinarySearch</span>()</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">arr = [<span class="num">1</span>,<span class="num">3</span>,<span class="num">5</span>,<span class="num">7</span>,<span class="num">9</span>,<span class="num">11</span>,<span class="num">13</span>]</span><span class="la hi">MUST be sorted!</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc"><span class="fn">print</span>(bs.search(arr, <span class="num">7</span>))  <span class="cm"># 3</span></span><span class="la hi">7 is at index 3</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc"><span class="fn">print</span>(bs.search(arr, <span class="num">6</span>))  <span class="cm"># -1</span></span><span class="la hi">6 is not in array</span></div>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-header"><h4>Binary Search Patterns (Normal)</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">import</span> bisect</span><span class="la hi">Python's built-in binary search module</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">arr = [<span class="num">1</span>, <span class="num">3</span>, <span class="num">5</span>, <span class="num">7</span>, <span class="num">9</span>]</span><span class="la hi">Sorted array (required!)</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">bisect.bisect_left(arr, <span class="num">5</span>)</span><span class="la hi">→ 2: leftmost index where 5 would fit</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">bisect.bisect_right(arr, <span class="num">5</span>)</span><span class="la hi">→ 3: index AFTER all 5s</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">bisect.insort(arr, <span class="num">6</span>)</span><span class="la hi">Insert 6 keeping sorted order</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc"><span class="cm"># Check if value exists in sorted array</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc"><span class="kw">def</span> <span class="fn">contains</span>(arr, val):</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">  i = bisect.bisect_left(arr, val)</span><span class="la hi">Find where val would be inserted</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">  <span class="kw">return</span> i &lt; <span class="fn">len</span>(arr) <span class="kw">and</span> arr[i] == val</span><span class="la hi">Check if it's actually there</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc"><span class="cm"># Binary search on ANSWER SPACE</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc"><span class="cm"># "find smallest x where condition(x) is True"</span></span><span class="la hi">Powerful pattern!</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc"><span class="kw">def</span> <span class="fn">first_true</span>(lo, hi, condition):</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">  <span class="kw">while</span> lo &lt; hi:</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">    mid = (lo + hi) // <span class="num">2</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">    <span class="kw">if</span> condition(mid):</span><span class="la hi">Condition true? Try smaller (go left)</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc">      hi = mid</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc">    <span class="kw">else</span>:</span><span class="la hi">Not true yet? Go right</span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc">      lo = mid + <span class="num">1</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">22</span><span class="lc">  <span class="kw">return</span> lo</span><span class="la hi">Smallest value where condition is True</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip">Binary search template: lo=0, hi=len-1. Loop while lo≤hi. mid = (lo+hi)//2. If found → return. If too small → lo=mid+1. If too big → hi=mid-1. <strong>The array MUST be sorted!</strong></div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  9. DYNAMIC PROGRAMMING                     -->
+<!-- ════════════════════════════════════════════ -->
+<section id="dp">
+  <h2>💡 9. Dynamic Programming (DP)</h2>
+
+  <div class="explain">
+    <h3>What is Dynamic Programming?</h3>
+    <p>DP solves big problems by breaking them into <strong>smaller overlapping subproblems</strong> and <strong>storing the answers</strong> so you never calculate the same thing twice.</p>
+    <p>Think of fib(5). Without DP: fib(3) gets calculated 3 times, fib(2) gets calculated 5 times. With DP: calculate each once, store the answer.</p>
+    <p><strong>Two styles:</strong> <strong>Memoization (top-down)</strong> = recursion + a dictionary to cache results. <strong>Tabulation (bottom-up)</strong> = fill a table iteratively starting from small cases.</p>
+    <div class="analogy">You're hiking and taking notes at every fork in the path about the best route you've found. Next time you reach that same fork, you check your notes instead of re-exploring all over again.</div>
+  </div>
+
+  <div class="diagram-wrap">
+    <div class="diagram-title">📊 Without DP vs With DP — Fibonacci(5)</div>
+    <div style="display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;">
+      <div style="flex:1;min-width:220px;">
+        <div style="font-size:.72rem;color:var(--red);font-weight:800;text-align:center;margin-bottom:.5rem;">❌ Without DP: 15 calls</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--muted);line-height:2;text-align:center;">
+          fib(5)<br>
+          ├─ fib(4)<br>
+          │  ├─ fib(3) <span style="color:var(--red);">← recalculated!</span><br>
+          │  └─ fib(2) <span style="color:var(--red);">← recalculated!</span><br>
+          └─ fib(3) <span style="color:var(--red);">← again!</span><br>
+          &nbsp;&nbsp;&nbsp;├─ fib(2) <span style="color:var(--red);">← again!</span><br>
+        </div>
+      </div>
+      <div style="flex:1;min-width:220px;">
+        <div style="font-size:.72rem;color:var(--green);font-weight:800;text-align:center;margin-bottom:.5rem;">✅ With DP: 5 calls only</div>
+        <div style="display:flex;gap:.3rem;justify-content:center;flex-wrap:wrap;margin-top:.5rem;">
+          <div class="arr-cell"><div class="arr-box" style="font-size:.7rem;width:46px;height:38px;">0</div><div class="arr-idx">fib(0)</div></div>
+          <div class="arr-cell"><div class="arr-box" style="font-size:.7rem;width:46px;height:38px;">1</div><div class="arr-idx">fib(1)</div></div>
+          <div class="arr-cell"><div class="arr-box" style="font-size:.7rem;width:46px;height:38px;">1</div><div class="arr-idx">fib(2)</div></div>
+          <div class="arr-cell"><div class="arr-box" style="font-size:.7rem;width:46px;height:38px;">2</div><div class="arr-idx">fib(3)</div></div>
+          <div class="arr-cell"><div class="arr-box" style="font-size:.7rem;width:46px;height:38px;">3</div><div class="arr-idx">fib(4)</div></div>
+          <div class="arr-cell"><div class="arr-box" style="font-size:.7rem;width:46px;height:38px;border-color:var(--green);color:var(--green);">5</div><div class="arr-idx">fib(5)</div></div>
+        </div>
+        <p style="text-align:center;color:var(--muted);font-size:.72rem;margin-top:.5rem;">Each value computed once, stored, reused.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-card">
+      <div class="code-header"><h4>DP Class (Memoization + Tabulation)</h4><span class="badge badge-class">Class</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">class</span> <span class="cls">DP</span>:</span><span class="la hi">Dynamic Programming solutions</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">  <span class="kw">def</span> <span class="fn">fib_memo</span>(<span class="kw">self</span>, n, memo={}):</span><span class="la">Top-down: recursion + cache</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">    <span class="kw">if</span> n &lt;= <span class="num">1</span>: <span class="kw">return</span> n</span><span class="la hi">Base case: fib(0)=0, fib(1)=1</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">    <span class="kw">if</span> n <span class="kw">in</span> memo: <span class="kw">return</span> memo[n]</span><span class="la hi">Already computed? Use stored answer!</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">    memo[n] = <span class="kw">self</span>.fib_memo(n-<span class="num">1</span>, memo) + <span class="kw">self</span>.fib_memo(n-<span class="num">2</span>, memo)</span><span class="la hi">Compute and STORE it</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">    <span class="kw">return</span> memo[n]</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">  <span class="kw">def</span> <span class="fn">fib_tab</span>(<span class="kw">self</span>, n):</span><span class="la">Bottom-up: fill a table</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc">    <span class="kw">if</span> n &lt;= <span class="num">1</span>: <span class="kw">return</span> n</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">    dp = [<span class="num">0</span>] * (n+<span class="num">1</span>)</span><span class="la hi">Table with n+1 slots, all start as 0</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">    dp[<span class="num">1</span>] = <span class="num">1</span></span><span class="la hi">Fill in base cases manually</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">2</span>, n+<span class="num">1</span>):</span><span class="la hi">Build up from small to large</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">      dp[i] = dp[i-<span class="num">1</span>] + dp[i-<span class="num">2</span>]</span><span class="la hi">Use previously computed values</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">    <span class="kw">return</span> dp[n]</span><span class="la hi">Answer is at index n</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">  <span class="kw">def</span> <span class="fn">coin_change</span>(<span class="kw">self</span>, coins, amount):</span><span class="la">Min coins to make 'amount'</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">    dp = [<span class="fn">float</span>(<span class="str">'inf'</span>)] * (amount+<span class="num">1</span>)</span><span class="la hi">inf = "impossible" initially</span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc">    dp[<span class="num">0</span>] = <span class="num">0</span></span><span class="la hi">0 coins needed to make $0</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc">    <span class="kw">for</span> a <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, amount+<span class="num">1</span>):</span><span class="la hi">For each amount from 1 to target</span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc">      <span class="kw">for</span> c <span class="kw">in</span> coins:</span><span class="la hi">Try each coin</span></div>
+        <div class="code-line"><span class="ln">21</span><span class="lc">        <span class="kw">if</span> c &lt;= a:</span><span class="la hi">Coin fits (not bigger than amount)</span></div>
+        <div class="code-line"><span class="ln">22</span><span class="lc">          dp[a] = <span class="fn">min</span>(dp[a], dp[a-c]+<span class="num">1</span>)</span><span class="la hi">Use this coin + best way to make remainder</span></div>
+        <div class="code-line"><span class="ln">23</span><span class="lc">    <span class="kw">return</span> dp[amount] <span class="kw">if</span> dp[amount] != <span class="fn">float</span>(<span class="str">'inf'</span>) <span class="kw">else</span> -<span class="num">1</span></span><span class="la hi">-1 if impossible</span></div>
+        <div class="code-line"><span class="ln">24</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">25</span><span class="lc">dp = <span class="cls">DP</span>()</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">26</span><span class="lc"><span class="fn">print</span>(dp.fib_tab(<span class="num">10</span>))  <span class="cm"># 55</span></span><span class="la hi">fib(10) = 55</span></div>
+        <div class="code-line"><span class="ln">27</span><span class="lc"><span class="fn">print</span>(dp.coin_change([<span class="num">1</span>,<span class="num">5</span>,<span class="num">6</span>], <span class="num">11</span>))  <span class="cm"># 2</span></span><span class="la hi">6+5=11, just 2 coins!</span></div>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-header"><h4>House Robber + @lru_cache</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">from</span> functools <span class="kw">import</span> lru_cache</span><span class="la hi">Automatic memoization decorator</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc"><span class="cm"># @lru_cache auto-memoizes the function!</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc"><span class="kw">@lru_cache</span>(maxsize=<span class="kw">None</span>)</span><span class="la hi">This decorator caches ALL function results</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc"><span class="kw">def</span> <span class="fn">fib</span>(n):</span><span class="la">No memo dict needed — lru_cache handles it</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">  <span class="kw">if</span> n &lt;= <span class="num">1</span>: <span class="kw">return</span> n</span><span class="la hi">Base case</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">  <span class="kw">return</span> <span class="fn">fib</span>(n-<span class="num">1</span>) + <span class="fn">fib</span>(n-<span class="num">2</span>)</span><span class="la hi">Recursive — but cached automatically!</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc"><span class="cm"># House Robber: max money without robbing adjacent</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc"><span class="kw">def</span> <span class="fn">rob</span>(houses):</span><span class="la">houses = list of money in each house</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">  prev2 = <span class="num">0</span></span><span class="la hi">Best if we stopped 2 houses ago</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">  prev1 = <span class="num">0</span></span><span class="la hi">Best if we stopped 1 house ago</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">  <span class="kw">for</span> money <span class="kw">in</span> houses:</span><span class="la">Consider each house</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">    current = <span class="fn">max</span>(prev1, prev2 + money)</span><span class="la hi">Rob this house OR skip it, pick best</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc">    prev2, prev1 = prev1, current</span><span class="la hi">Slide the window forward</span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">  <span class="kw">return</span> prev1</span><span class="la hi">Best total we achieved</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc"><span class="fn">print</span>(<span class="fn">rob</span>([<span class="num">2</span>,<span class="num">7</span>,<span class="num">9</span>,<span class="num">3</span>,<span class="num">1</span>]))</span><span class="la hi">12 = rob house 0(2) + house 2(9) + house 4(1)</span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc"><span class="fn">print</span>(<span class="fn">fib</span>(<span class="num">50</span>))</span><span class="la hi">Instant! Without cache this would take forever</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip">DP tip: if you see recursion that recalculates the same inputs, that's DP. Step 1: write the brute-force recursive solution. Step 2: add <code>@lru_cache</code> or a memo dict. That's it — you have top-down DP!</div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  BIG-O TABLE                                -->
+<!-- ════════════════════════════════════════════ -->
+<section id="bigo">
+  <h2>⏱️ Big-O Quick Reference</h2>
+
+  <div class="explain">
+    <h3>What is Big-O?</h3>
+    <p>Big-O notation describes <strong>how an algorithm scales</strong> as the input grows. It ignores constants and focuses on the growth rate. <strong>n</strong> is the number of inputs.</p>
+    <p><strong>O(1)</strong> = constant time. Doesn't matter if n is 1 or 1 billion — same speed. &nbsp; <strong>O(n)</strong> = linear. 2x more data = 2x more time. &nbsp; <strong>O(n²)</strong> = quadratic. 2x data = 4x time. Dangerous for large inputs!</p>
+    <div class="cx-row">
+      <span class="cx cx-g">O(1)</span>
+      <span class="cx cx-g">O(log n)</span>
+      <span class="cx cx-y">O(n)</span>
+      <span class="cx cx-y">O(n log n)</span>
+      <span class="cx cx-r">O(n²)</span>
+      <span class="cx cx-r">O(2ⁿ)</span>
+      <span class="cx cx-r">O(n!)</span>
+    </div>
+  </div>
+
+  <table class="bigo-table">
+    <tr>
+      <th>Structure / Algorithm</th>
+      <th>Operation</th>
+      <th>Best</th>
+      <th>Average</th>
+      <th>Worst</th>
+      <th>Notes</th>
+    </tr>
+    <tr><td>Array</td><td>Access by index</td><td class="g">O(1)</td><td class="g">O(1)</td><td class="g">O(1)</td><td>Direct address calculation</td></tr>
+    <tr><td>Array</td><td>Search (unsorted)</td><td class="g">O(1)</td><td class="y">O(n)</td><td class="y">O(n)</td><td>Must check every element</td></tr>
+    <tr><td>Array</td><td>Insert/Delete end</td><td class="g">O(1)</td><td class="g">O(1)</td><td class="g">O(1)</td><td>Just change last position</td></tr>
+    <tr><td>Array</td><td>Insert/Delete middle</td><td class="y">O(n)</td><td class="y">O(n)</td><td class="y">O(n)</td><td>Must shift elements</td></tr>
+    <tr><td>Linked List</td><td>Insert/Delete head</td><td class="g">O(1)</td><td class="g">O(1)</td><td class="g">O(1)</td><td>Just update head pointer</td></tr>
+    <tr><td>Linked List</td><td>Access / Search</td><td class="g">O(1)</td><td class="y">O(n)</td><td class="y">O(n)</td><td>Must traverse from head</td></tr>
+    <tr><td>Stack / Queue</td><td>Push / Pop / Peek</td><td class="g">O(1)</td><td class="g">O(1)</td><td class="g">O(1)</td><td>Only access one end</td></tr>
+    <tr><td>Hash Table (dict)</td><td>Get / Set / Delete</td><td class="g">O(1)</td><td class="g">O(1)</td><td class="y">O(n)</td><td>Worst case = many collisions</td></tr>
+    <tr><td>BST (balanced)</td><td>Search / Insert</td><td class="g">O(1)</td><td class="g">O(log n)</td><td class="y">O(n)</td><td>Worst = degenerate tree</td></tr>
+    <tr><td>Heap</td><td>Insert / Extract</td><td class="g">O(log n)</td><td class="g">O(log n)</td><td class="g">O(log n)</td><td>Always balanced</td></tr>
+    <tr><td>Heap</td><td>Peek min/max</td><td class="g">O(1)</td><td class="g">O(1)</td><td class="g">O(1)</td><td>Root is always min/max</td></tr>
+    <tr><td>Binary Search</td><td>Search sorted array</td><td class="g">O(1)</td><td class="g">O(log n)</td><td class="g">O(log n)</td><td>Array MUST be sorted</td></tr>
+    <tr><td>Bubble Sort</td><td>Sort</td><td class="g">O(n)</td><td class="r">O(n²)</td><td class="r">O(n²)</td><td>Best case: already sorted</td></tr>
+    <tr><td>Merge Sort</td><td>Sort</td><td class="g">O(n log n)</td><td class="g">O(n log n)</td><td class="g">O(n log n)</td><td>Always consistent</td></tr>
+    <tr><td>Quick Sort</td><td>Sort</td><td class="g">O(n log n)</td><td class="g">O(n log n)</td><td class="r">O(n²)</td><td>Worst: always pick bad pivot</td></tr>
+    <tr><td>Python sort()</td><td>Sort</td><td class="g">O(n)</td><td class="g">O(n log n)</td><td class="g">O(n log n)</td><td>Timsort — use this always</td></tr>
+    <tr><td>Graph BFS / DFS</td><td>Traversal</td><td class="g">O(V+E)</td><td class="g">O(V+E)</td><td class="g">O(V+E)</td><td>V=vertices, E=edges</td></tr>
+    <tr><td>Trie</td><td>Insert / Search</td><td class="g">O(L)</td><td class="g">O(L)</td><td class="g">O(L)</td><td>L = word length</td></tr>
+  </table>
+
+  <div class="tip" style="margin-top:1rem;">Rule of thumb: O(1) → instant. O(log n) → very fast. O(n) → acceptable. O(n log n) → good for sorting. O(n²) → avoid for large data. O(2ⁿ) or O(n!) → only for tiny inputs.</div>
+</section>
+
+</main>
+
+<footer style="text-align:center;padding:2.5rem 1rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--border);background:var(--surf);margin-top:2rem;">
+  🧠 DSA for Beginners — Python &nbsp;|&nbsp; Arrays · Linked Lists · Stacks · Queues · Hash Tables · Trees · Sorting · Binary Search · DP<br>
+  <span style="color:#3a4060;">Every diagram is drawn in pure CSS — no broken image links!</span>
+</footer>
+
+</body>
+</html>
