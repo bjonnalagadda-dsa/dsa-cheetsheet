@@ -1165,7 +1165,228 @@ section>h2{
 </section>
 
 <!-- ════════════════════════════════════════════ -->
-<!--  7. SORTING                                 -->
+<!--  7. HEAP                                    -->
+<!-- ════════════════════════════════════════════ -->
+<section id="heap">
+  <h2>⛰️ 7. Heap &amp; Priority Queue</h2>
+
+  <div class="explain">
+    <h3>What is a Heap?</h3>
+    <p>A heap is a <strong>special binary tree</strong> with one rule: the <strong>root is always the smallest (min-heap) or largest (max-heap) value</strong>. Every parent is smaller than both its children (min-heap). This makes it extremely fast to always grab the minimum or maximum value.</p>
+    <p>In Python, <code>heapq</code> gives you a <strong>min-heap</strong> built on top of a regular list. For a max-heap, negate the values (<code>-x</code>). The heap is stored as an array but behaves like a tree.</p>
+    <div class="analogy">Think of a hospital triage queue. The most critical patient is always seen first — not whoever arrived first. That's a priority queue. The heap is the data structure that powers it.</div>
+    <div class="cx-row">
+      <span class="cx cx-g">Peek min: O(1)</span>
+      <span class="cx cx-y">Push: O(log n)</span>
+      <span class="cx cx-y">Pop min: O(log n)</span>
+      <span class="cx cx-r">Search: O(n)</span>
+    </div>
+  </div>
+
+  <!-- Heap diagram -->
+  <div class="diagram-wrap">
+    <div class="diagram-title">📊 Min-Heap — Parent is always ≤ both children</div>
+    <div class="tree-wrap">
+      <div class="tree-level">
+        <div class="tree-node-wrap">
+          <div style="font-size:.65rem;color:var(--pink);font-weight:800;margin-bottom:.3rem;">ROOT (min)</div>
+          <div class="tree-node root-node">1</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:4rem;margin-bottom:0;">
+        <div style="width:2px;height:20px;background:var(--border);"></div>
+        <div style="width:2px;height:20px;background:var(--border);"></div>
+      </div>
+      <div class="tree-level">
+        <div class="tree-node-wrap"><div class="tree-node" style="border-color:var(--yellow);color:var(--yellow);">3</div><div style="font-size:.62rem;color:var(--muted);margin-top:.2rem;">3 ≥ 1 ✓</div></div>
+        <div style="width:4rem;"></div>
+        <div class="tree-node-wrap"><div class="tree-node" style="border-color:var(--yellow);color:var(--yellow);">5</div><div style="font-size:.62rem;color:var(--muted);margin-top:.2rem;">5 ≥ 1 ✓</div></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:1rem;margin-bottom:0;">
+        <div style="width:2px;height:18px;background:var(--border);margin-right:1.5rem;"></div>
+        <div style="width:2px;height:18px;background:var(--border);margin-right:3rem;"></div>
+        <div style="width:2px;height:18px;background:var(--border);"></div>
+        <div style="width:2px;height:18px;background:var(--border);"></div>
+      </div>
+      <div class="tree-level">
+        <div class="tree-node-wrap"><div class="tree-node leaf-node">4</div></div>
+        <div class="tree-node-wrap"><div class="tree-node leaf-node">8</div></div>
+        <div class="tree-node-wrap"><div class="tree-node leaf-node">6</div></div>
+        <div class="tree-node-wrap"><div class="tree-node leaf-node">9</div></div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:2rem;margin-top:.5rem;">
+        <p style="color:var(--muted);font-size:.75rem;">As array: [1, 3, 5, 4, 8, 6, 9] — left-to-right, level by level</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-card">
+      <div class="code-header"><h4>heapq — Min-Heap</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">import</span> heapq</span><span class="la hi">Python's built-in heap module</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">h = []</span><span class="la hi">Start with an empty list</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">heapq.heappush(h, <span class="num">5</span>)</span><span class="la hi">Push 5 — O(log n)</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">heapq.heappush(h, <span class="num">1</span>)</span><span class="la hi">Push 1 — bubbles up to root</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">heapq.heappush(h, <span class="num">3</span>)</span><span class="la hi">Push 3</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc"><span class="fn">print</span>(h[<span class="num">0</span>])</span><span class="la hi">Peek min = 1 — O(1), does NOT remove</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc">heapq.heappop(h)</span><span class="la hi">Remove & return min (1) — O(log n)</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc"><span class="fn">print</span>(h[<span class="num">0</span>])</span><span class="la hi">New min = 3</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">nums = [<span class="num">5</span>,<span class="num">1</span>,<span class="num">8</span>,<span class="num">3</span>]</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">heapq.heapify(nums)</span><span class="la hi">Turn existing list into heap — O(n)</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc"><span class="fn">print</span>(nums[<span class="num">0</span>])</span><span class="la hi">1 — smallest is now at index 0</span></div>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-header"><h4>Max-Heap &amp; Top-K Pattern</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">import</span> heapq</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc"><span class="cm"># Max-heap: negate values</span></span><span class="la hi">Python only has min-heap, so negate to simulate max</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">h = []</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">heapq.heappush(h, -<span class="num">5</span>)</span><span class="la hi">Push -5 to represent 5</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">heapq.heappush(h, -<span class="num">1</span>)</span><span class="la hi">Push -1 to represent 1</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">heapq.heappush(h, -<span class="num">9</span>)</span><span class="la hi">Push -9 to represent 9</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc"><span class="fn">print</span>(-h[<span class="num">0</span>])</span><span class="la hi">9 — negate back to get real max</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc"><span class="cm"># Top-K smallest elements</span></span><span class="la hi">Very common interview pattern</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">nums = [<span class="num">3</span>,<span class="num">1</span>,<span class="num">4</span>,<span class="num">1</span>,<span class="num">5</span>,<span class="num">9</span>,<span class="num">2</span>,<span class="num">6</span>]</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">k = <span class="num">3</span></span><span class="la hi">Find the 3 smallest numbers</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">result = heapq.nsmallest(k, nums)</span><span class="la hi">[1,1,2] — built-in helper</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">result2 = heapq.nlargest(k, nums)</span><span class="la hi">[9,6,5] — top 3 largest</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc"><span class="cm"># Manual top-k using heap</span></span><span class="la hi">How to do it yourself (for interviews)</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">h2 = []</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc"><span class="kw">for</span> n <span class="kw">in</span> nums:</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">19</span><span class="lc">  heapq.heappush(h2, n)</span><span class="la hi">Push everything onto heap</span></div>
+        <div class="code-line"><span class="ln">20</span><span class="lc">top3 = [heapq.heappop(h2) <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(k)]</span><span class="la hi">Pop 3 times → [1,1,2]</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip">Use a heap whenever you repeatedly need the <strong>min or max of a growing/shrinking collection</strong>: task schedulers, Dijkstra's algorithm, "top K" problems, merging K sorted lists. In Python, <code>heapq</code> is always a min-heap — negate values for max-heap behavior.</div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  8. GRAPH                                   -->
+<!-- ════════════════════════════════════════════ -->
+<section id="graph">
+  <h2>🕸️ 8. Graph</h2>
+
+  <div class="explain">
+    <h3>What is a Graph?</h3>
+    <p>A graph is a collection of <strong>nodes (vertices)</strong> connected by <strong>edges</strong>. Unlike trees, graphs can have <strong>cycles</strong>, nodes with no connections, and edges going in both directions. They model real-world networks: roads, social connections, web pages.</p>
+    <p><strong>Directed</strong>: edges have direction (A → B but not B → A). <strong>Undirected</strong>: edges go both ways. <strong>Weighted</strong>: edges have a cost/distance. Most interview graphs are stored as an <strong>adjacency list</strong> — a dict where each key is a node and the value is a list of its neighbors.</p>
+    <div class="analogy">Cities and roads. Each city is a node. Each road is an edge. A one-way road is a directed edge. Driving distance is the weight. BFS finds the fewest roads (hops), Dijkstra finds the shortest distance.</div>
+    <div class="cx-row">
+      <span class="cx cx-g">BFS / DFS: O(V+E)</span>
+      <span class="cx cx-y">V = vertices (nodes)</span>
+      <span class="cx cx-y">E = edges</span>
+      <span class="cx cx-r">Dijkstra: O((V+E) log V)</span>
+    </div>
+  </div>
+
+  <!-- Graph diagram -->
+  <div class="diagram-wrap">
+    <div class="diagram-title">📊 Undirected Graph — stored as adjacency list</div>
+    <div style="display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:center;align-items:flex-start;padding:1rem 0;">
+      <!-- Visual graph -->
+      <div style="display:flex;flex-direction:column;align-items:center;gap:.5rem;">
+        <div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;">Visual</div>
+        <div style="position:relative;width:180px;height:140px;">
+          <div style="position:absolute;top:10px;left:75px;width:36px;height:36px;border-radius:50%;background:var(--card);border:2px solid var(--pink);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--pink);font-size:.9rem;">A</div>
+          <div style="position:absolute;top:80px;left:15px;width:36px;height:36px;border-radius:50%;background:var(--card);border:2px solid var(--yellow);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--yellow);font-size:.9rem;">B</div>
+          <div style="position:absolute;top:80px;left:130px;width:36px;height:36px;border-radius:50%;background:var(--card);border:2px solid var(--yellow);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--yellow);font-size:.9rem;">C</div>
+          <div style="position:absolute;top:80px;left:72px;width:36px;height:36px;border-radius:50%;background:var(--card);border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--blue);font-size:.9rem;">D</div>
+          <!-- edges as lines (CSS approximation) -->
+          <div style="position:absolute;top:38px;left:54px;width:50px;height:2px;background:var(--border);transform:rotate(30deg);transform-origin:left center;"></div>
+          <div style="position:absolute;top:38px;left:94px;width:50px;height:2px;background:var(--border);transform:rotate(-30deg);transform-origin:right center;"></div>
+          <div style="position:absolute;top:100px;left:53px;width:22px;height:2px;background:var(--border);"></div>
+          <div style="position:absolute;top:100px;left:108px;width:22px;height:2px;background:var(--border);"></div>
+        </div>
+      </div>
+      <!-- Adjacency list -->
+      <div style="display:flex;flex-direction:column;gap:.3rem;">
+        <div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem;">Adjacency List (Python dict)</div>
+        <div style="font-family:monospace;font-size:.82rem;background:var(--code-bg);border-radius:8px;padding:.8rem 1rem;line-height:1.8;">
+          <div><span style="color:var(--pink);">'A'</span><span style="color:var(--fg);">: [</span><span style="color:var(--yellow);">'B'</span><span style="color:var(--fg);">, </span><span style="color:var(--yellow);">'C'</span><span style="color:var(--fg);">]</span></div>
+          <div><span style="color:var(--yellow);">'B'</span><span style="color:var(--fg);">: [</span><span style="color:var(--pink);">'A'</span><span style="color:var(--fg);">, </span><span style="color:var(--blue);">'D'</span><span style="color:var(--fg);">]</span></div>
+          <div><span style="color:var(--yellow);">'C'</span><span style="color:var(--fg);">: [</span><span style="color:var(--pink);">'A'</span><span style="color:var(--fg);">, </span><span style="color:var(--blue);">'D'</span><span style="color:var(--fg);">]</span></div>
+          <div><span style="color:var(--blue);">'D'</span><span style="color:var(--fg);">: [</span><span style="color:var(--yellow);">'B'</span><span style="color:var(--fg);">, </span><span style="color:var(--yellow);">'C'</span><span style="color:var(--fg);">]</span></div>
+        </div>
+      </div>
+      <!-- BFS order -->
+      <div style="display:flex;flex-direction:column;gap:.3rem;">
+        <div style="font-size:.7rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem;">BFS from A (level by level)</div>
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--card);border:2px solid var(--pink);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--pink);font-size:.9rem;">A</div>
+          <span style="color:var(--muted);">→</span>
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--card);border:2px solid var(--yellow);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--yellow);font-size:.9rem;">B</div>
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--card);border:2px solid var(--yellow);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--yellow);font-size:.9rem;">C</div>
+          <span style="color:var(--muted);">→</span>
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--card);border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--blue);font-size:.9rem;">D</div>
+        </div>
+        <p style="font-size:.72rem;color:var(--muted);margin-top:.3rem;">A(level 0) → B,C(level 1) → D(level 2)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-section">
+    <div class="code-card">
+      <div class="code-header"><h4>BFS — Shortest Path (unweighted)</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">from</span> collections <span class="kw">import</span> deque</span><span class="la hi">deque for O(1) popleft — never use list.pop(0)</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc"><span class="kw">def</span> <span class="fn">bfs</span>(graph, start):</span><span class="la hi">BFS = visit level by level</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">  visited = {start}</span><span class="la hi">Set keeps track of seen nodes (no revisits)</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">  queue   = deque([start])</span><span class="la hi">Start queue with the first node</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">  order   = []</span><span class="la hi">Record visit order</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">  <span class="kw">while</span> queue:</span><span class="la hi">Keep going while nodes remain</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc">    node = queue.popleft()</span><span class="la hi">Take from FRONT (FIFO = level order)</span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc">    order.append(node)</span><span class="la hi">Visit this node</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc">    <span class="kw">for</span> nbr <span class="kw">in</span> graph[node]:</span><span class="la hi">Look at all neighbors</span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">      <span class="kw">if</span> nbr <span class="kw">not in</span> visited:</span><span class="la hi">Only visit unvisited nodes</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">        visited.add(nbr)</span><span class="la hi">Mark as seen before pushing</span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">        queue.append(nbr)</span><span class="la hi">Add to back of queue</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">  <span class="kw">return</span> order</span><span class="la hi">e.g. ['A','B','C','D']</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">g = {<span class="str">'A'</span>:[<span class="str">'B'</span>,<span class="str">'C'</span>], <span class="str">'B'</span>:[<span class="str">'A'</span>,<span class="str">'D'</span>],</span><span class="la hi">Adjacency list as a dict</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">    <span class="str">'C'</span>:[<span class="str">'A'</span>,<span class="str">'D'</span>], <span class="str">'D'</span>:[<span class="str">'B'</span>,<span class="str">'C'</span>]}</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">18</span><span class="lc"><span class="fn">print</span>(<span class="fn">bfs</span>(g, <span class="str">'A'</span>))</span><span class="la hi">['A','B','C','D']</span></div>
+      </div>
+    </div>
+
+    <div class="code-card">
+      <div class="code-header"><h4>DFS — Cycle Detection &amp; Connected Components</h4><span class="badge badge-normal">Normal</span></div>
+      <div class="annotated-code">
+        <div class="code-line"><span class="ln">1</span><span class="lc"><span class="kw">def</span> <span class="fn">dfs</span>(graph, start, visited=<span class="kw">None</span>):</span><span class="la hi">DFS = go deep before going wide</span></div>
+        <div class="code-line"><span class="ln">2</span><span class="lc">  <span class="kw">if</span> visited <span class="kw">is None</span>: visited = <span class="fn">set</span>()</span><span class="la hi">Init visited on first call only</span></div>
+        <div class="code-line"><span class="ln">3</span><span class="lc">  visited.add(start)</span><span class="la hi">Mark this node as visited</span></div>
+        <div class="code-line"><span class="ln">4</span><span class="lc">  <span class="kw">for</span> nbr <span class="kw">in</span> graph[start]:</span><span class="la hi">Visit each neighbor</span></div>
+        <div class="code-line"><span class="ln">5</span><span class="lc">    <span class="kw">if</span> nbr <span class="kw">not in</span> visited:</span><span class="la hi">Skip already-visited nodes (prevents infinite loop)</span></div>
+        <div class="code-line"><span class="ln">6</span><span class="lc">      <span class="fn">dfs</span>(graph, nbr, visited)</span><span class="la hi">Recurse deeper</span></div>
+        <div class="code-line"><span class="ln">7</span><span class="lc">  <span class="kw">return</span> visited</span><span class="la hi">All reachable nodes from start</span></div>
+        <div class="code-line"><span class="ln">8</span><span class="lc"></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">9</span><span class="lc"><span class="cm"># Count connected components</span></span><span class="la hi">How many separate "islands" exist?</span></div>
+        <div class="code-line"><span class="ln">10</span><span class="lc"><span class="kw">def</span> <span class="fn">count_components</span>(graph):</span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">11</span><span class="lc">  visited = <span class="fn">set</span>()</span><span class="la hi">Shared visited set across all DFS calls</span></div>
+        <div class="code-line"><span class="ln">12</span><span class="lc">  count = <span class="num">0</span></span><span class="la"></span></div>
+        <div class="code-line"><span class="ln">13</span><span class="lc">  <span class="kw">for</span> node <span class="kw">in</span> graph:</span><span class="la hi">Try every node as a starting point</span></div>
+        <div class="code-line"><span class="ln">14</span><span class="lc">    <span class="kw">if</span> node <span class="kw">not in</span> visited:</span><span class="la hi">New component found!</span></div>
+        <div class="code-line"><span class="ln">15</span><span class="lc">      <span class="fn">dfs</span>(graph, node, visited)</span><span class="la hi">Mark all nodes in this component</span></div>
+        <div class="code-line"><span class="ln">16</span><span class="lc">      count += <span class="num">1</span></span><span class="la hi">One more component</span></div>
+        <div class="code-line"><span class="ln">17</span><span class="lc">  <span class="kw">return</span> count</span><span class="la"></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tip"><strong>BFS vs DFS:</strong> Use BFS for <strong>shortest path</strong> in an unweighted graph (explores level by level). Use DFS for <strong>detecting cycles, connected components, topological sort, and backtracking</strong> (goes deep first). Always track visited nodes in a set to avoid infinite loops on cyclic graphs.</div>
+</section>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  9. SORTING                                 -->
 <!-- ════════════════════════════════════════════ -->
 <section id="sorting">
   <h2>📊 7. Sorting Algorithms</h2>
